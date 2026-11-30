@@ -10,6 +10,8 @@
 
 (require 'cl-lib)
 
+(declare-function image-size "image.c" (spec &optional pixels frame))
+
 (defun beeper-gui--plain-line-p ()
   "Non-nil when the line at point has only letters of the default font.
 An emoji or a symbol from another font can make a line taller by

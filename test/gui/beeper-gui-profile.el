@@ -26,6 +26,10 @@
 
 ;;; Code:
 
+(defvar native-comp-jit-compilation)
+(defvar native-comp-enable-subr-trampolines)
+(declare-function clear-image-cache "image.c" (&optional filter animation-cache))
+
 (setq native-comp-jit-compilation nil
       native-comp-enable-subr-trampolines nil
       load-prefer-newer t)
