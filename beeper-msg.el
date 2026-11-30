@@ -1071,7 +1071,13 @@ bridges, Viber's among them, send pictures with neither."
            (format "%s.%s" (or name "attachment")
                    (mailcap-mime-type-to-extension mime)))
           ((and file (file-readable-p file))
-           (when-let* ((type (image-type-from-file-header file)))
+           ;; Not `image-type-from-file-header': it knows only the
+           ;; types this Emacs can show.
+           (when-let* ((type (image-type-from-data
+                              (with-temp-buffer
+                                (set-buffer-multibyte nil)
+                                (insert-file-contents-literally file nil 0 256)
+                                (buffer-string)))))
              (format "%s.%s" (or name "attachment")
                      (if (eq type 'jpeg) "jpg" (symbol-name type))))))))
 
