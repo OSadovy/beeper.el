@@ -4,14 +4,40 @@ on: [push, pull_request]
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    name: Emacs ${{ matrix.emacs }}${{ matrix.apt && ' with images' || '' }}
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
-        emacs: ["29.1", "30.1", "30.2"]
+        include:
+          # nix-emacs-ci builds have no image support, like emacs-nox.
+          - emacs: "29.1"
+          - emacs: "30.1"
+          - emacs: "30.2"
+          # Ubuntu's emacs-gtk has image support, even in batch mode.
+          - emacs: "29.3"
+            apt: ubuntu
+          - emacs: "30.2"
+            apt: ppa:ubuntuhandbook1/emacs
     steps:
-      - uses: actions/checkout@v4
-      - uses: purcell/setup-emacs@master
+      - uses: actions/checkout@v7
+      - if: ${{ !matrix.apt }}
+        uses: purcell/setup-emacs@v8.0
         with:
           version: ${{ matrix.emacs }}
+      - if: ${{ matrix.apt }}
+        run: |
+          if [ "${{ matrix.apt }}" != ubuntu ]; then
+            sudo add-apt-repository -y "${{ matrix.apt }}"
+          fi
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends emacs-gtk
+          emacs -Q --batch --eval '(progn
+            (message "%s" (emacs-version))
+            (unless (and (version= emacs-version "${{ matrix.emacs }}")
+                         (image-type-available-p (quote png))
+                         (image-type-available-p (quote jpeg))
+                         (image-type-available-p (quote svg)))
+              (error "Expected Emacs ${{ matrix.emacs }} with PNG, JPEG and SVG")))'
       - run: make deps
       - run: make all
