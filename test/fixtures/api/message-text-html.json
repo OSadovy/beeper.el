@@ -1,0 +1,15 @@
+{
+  "id": "8790",
+  "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+  "accountID": "discordgo.1100000000000000001",
+  "senderID": "@discordgo_1100000000000000010:beeper.local",
+  "senderName": "Mikko 🚲",
+  "timestamp": "2026-11-18T14:02:11.373Z",
+  "sortKey": "7131",
+  "type": "TEXT",
+  "text": "<p>Step one: <strong>loosen</strong> the <em>lock nut</em>, then the cone.</p><blockquote><p>righty tighty, lefty loosey</p></blockquote><ul><li>15&nbsp;mm pedal spanner</li><li>grease &amp; rags</li></ul><pre><code class=\"language-text\">torque: 35 Nm\n</code></pre><p>Guide: <a href=\"https://example.org/hub-service\">hub service</a> <img data-mx-emoticon=\"\" src=\"mxc://example.invalid/EmoteWrenchSpin7Hk2\" alt=\":wrench_spin:\" title=\":wrench_spin:\" height=\"32\"></p>",
+  "isSender": false,
+  "isDeleted": false,
+  "mentions": [],
+  "isUnread": false
+}

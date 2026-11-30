@@ -1,0 +1,18 @@
+{
+  "id": "914",
+  "chatID": "!SgBobDm9Hj3Kl7Mn1Pq5:beeper.local",
+  "accountID": "signal.5f0c1a2e-7b3d-4e91-a0c4-0000000a11ce",
+  "senderID": "@alice-example:beeper.com",
+  "senderName": "Alice Example",
+  "timestamp": "2026-11-18T11:04:30.300Z",
+  "sortKey": "914",
+  "type": "TEXT",
+  "text": "Running 5 min late",
+  "isSender": true,
+  "sendStatus": {
+    "status": "PENDING",
+    "timestamp": "2026-11-18T11:04:30.300Z"
+  },
+  "isDeleted": false,
+  "mentions": []
+}

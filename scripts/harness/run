@@ -1,0 +1,153 @@
+#!/usr/bin/env bash
+# Run a command against a real Beeper Server on fake data, offline.
+#
+# Usage: scripts/harness/run [--world FILE] [--history N] [--seed N] [--keep] -- CMD [ARG…]
+#        scripts/harness/run --bare -- CMD [ARG…]
+#        scripts/harness/run --check
+#
+# Starts the installed, patched Beeper Server in its agent harness mode on a
+# scratch data directory seeded from FILE (default test/fixtures/world.json,
+# the fake server's world), waits until it serves the world's accounts and
+# chats, and runs CMD with BEEPER_HARNESS_URL, BEEPER_HARNESS_TOKEN and
+# BEEPER_HARNESS_DATA set.  Server and CMD share private namespaces: no
+# network but their own loopback, the real ~/.beeper read-only, and the
+# harness's copy of the patch module where the server imports its module
+# from.  The exit status is CMD's.
+#
+#   --world FILE  the world to load
+#   --history N   add a chat of N messages for paging tests
+#   --seed N      seed for that chat (default 42)
+#   --keep        keep the scratch directory and say where it is
+#   --bare        start no server: run CMD in namespaces of the same kind,
+#                 where each run CMD starts shares CMD's loopback, so that
+#                 CMD can reach the harnesses it starts
+#   --check       check that a harness can run here, say why not if not
+#
+# BEEPER_SERVER_BIN chooses the launcher (default ~/.beeper/bin/beeper-server),
+# BEEPER_HARNESS_APP_DIR the unpacked server (default the newest one).
+set -euo pipefail
+
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+repo=$(cd "$here/../.." && pwd)
+# shellcheck source=../../server-patch/lib.sh
+. "$repo/server-patch/lib.sh"
+
+die() { printf 'harness: error: %s\n' "$*" >&2; exit 2; }
+say() { printf 'harness: %s\n' "$*" >&2; }
+
+world=$repo/test/fixtures/world.json
+history=0
+seed=42
+keep=0
+bare=0
+check=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --world) world=${2:?--world needs a file}; shift 2 ;;
+    --history) history=${2:?--history needs a count}; shift 2 ;;
+    --seed) seed=${2:?--seed needs a number}; shift 2 ;;
+    --keep) keep=1; shift ;;
+    --bare) bare=1; shift ;;
+    --check) check=1; shift ;;
+    --) shift; break ;;
+    -h|--help) sed -n '2,/^set -e/p' "$0" | sed 's/^# \{0,1\}//; /^set -e/d'; exit 0 ;;
+    *) die "unknown option $1 (the command goes after --)" ;;
+  esac
+done
+[ $# -gt 0 ] || [ "$check" = 1 ] || die "no command; usage: run [--world FILE] [--history N] [--keep] -- CMD [ARG…]"
+[ -f "$world" ] || die "no world file $world"
+case "$history" in *[!0-9]*) die "--history takes a number" ;; esac
+case "$seed" in *[!0-9]*) die "--seed takes a number" ;; esac
+
+for tool in unshare ip node mount; do
+  command -v "$tool" >/dev/null || die "$tool is required"
+done
+node -e 'require("node:sqlite")' 2>/dev/null || die "node with node:sqlite is required (Node 22.13 or newer)"
+unshare --user --map-root-user --net --mount --pid --fork true 2>/dev/null \
+  || die "unprivileged user namespaces are not available here"
+
+# Inside a --bare run, a harness shares that run's network namespace, which
+# has nothing but its own loopback (inside.sh checks).  The namespace is
+# known by its ID, which only a process in it can read.
+net_ns=$(readlink /proc/self/ns/net)
+share_net=0
+[ -n "${BEEPER_HARNESS_BARE:-}" ] && [ "$BEEPER_HARNESS_BARE" = "$net_ns" ] && share_net=1
+
+in_namespace() {
+  local net=(--net)
+  [ "$share_net" = 1 ] && net=()
+  BH_MODE=$1 BH_BIN=${bin:-} BH_APP_DIR=${app_dir:-} BH_MODULE_DIR=${module_dir:-} BH_WORK=$2 BH_HERE=$here \
+    unshare --user --map-root-user "${net[@]}" --mount --pid --fork --kill-child --mount-proc \
+    "$here/inside.sh" "${@:3}"
+}
+
+if [ "$bare" = 1 ]; then
+  [ "$check" = 0 ] || die "--bare and --check do not go together"
+  in_namespace bare "" "$@"
+  exit
+fi
+
+# The server: the launcher, resolved now (its link lives in ~/.beeper,
+# which goes read-only inside), and the unpacked payload it runs, which
+# must be a supported version with the patch applied.
+bin=${BEEPER_SERVER_BIN:-$HOME/.beeper/bin/beeper-server}
+bin=$(readlink -f "$bin") || die "no server launcher at $bin"
+[ -x "$bin" ] || die "no server launcher at $bin"
+app_dir=$(resolve_app_dir "${BEEPER_HARNESS_APP_DIR:-}")
+check_version "$app_dir"
+chunk=$(find_chunk "$app_dir")
+[ "$(patched_chunks "$app_dir" | wc -l)" -eq 2 ] \
+  || die "the server in $app_dir is not patched; run server-patch/apply.sh first"
+module_url=$(grep -oE 'import\("file://[^"]+"\)' "$chunk" | head -n 1)
+module_path=${module_url#import(\"file://}
+module_path=${module_path%\")}
+case "$module_path" in
+  /*/beeper-el.mjs) ;;
+  *) die "cannot read the module path from the patched $(basename "$chunk")" ;;
+esac
+module_dir=$(dirname "$module_path")
+[ -d "$module_dir" ] || die "the patched server imports from $module_dir, which does not exist"
+
+if [ "$check" = 1 ]; then
+  say "ok: $(basename "$app_dir"), patched"
+  exit 0
+fi
+
+# A data directory as the server makes it on its first start, made once
+# per unpacked server and copied for each run.
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/beeper-el-harness/$(basename "$app_dir")
+template=$cache/template
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/beeper-el-harness.XXXXXX")
+finish() {
+  local status=$?
+  if [ "$keep" = 1 ]; then say "kept: $work"; else rm -rf "$work"; fi
+  exit "$status"
+}
+trap finish EXIT
+mkdir -p "$work/patches" "$work/data"
+cp "$repo/server-patch/beeper-el.mjs" "$repo/server-patch/harness.mjs" "$work/patches/"
+
+if [ ! -s "$template/index.db" ]; then
+  say "making the template data directory in $template (once per server version)"
+  mkdir -p "$cache"
+  staging=$(mktemp -d "$cache/staging.XXXXXX")
+  mkdir -p "$staging/data"
+  cp -a "$work/patches" "$staging/"
+  if ! in_namespace template "$staging"; then
+    rm -rf "$staging"
+    die "could not make the template"
+  fi
+  rm -rf "$staging/data/logs"
+  # Another run may have made it meanwhile; either copy will do.
+  mv -T "$staging/data" "$template" 2>/dev/null || true
+  rm -rf "$staging"
+  [ -s "$template/index.db" ] || die "no template at $template"
+fi
+cp -a "$template/." "$work/data/"
+
+node --disable-warning=ExperimentalWarning "$here/prepare.mjs" --data "$work/data" --world "$world" --history "$history" --seed "$seed"
+
+status=0
+in_namespace run "$work" "$@" || status=$?
+exit "$status"

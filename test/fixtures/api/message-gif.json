@@ -1,0 +1,30 @@
+{
+  "id": "8799",
+  "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+  "accountID": "discordgo.1100000000000000001",
+  "senderID": "@discordgo_1100000000000000010:beeper.local",
+  "senderName": "Mikko 🚲",
+  "timestamp": "2026-11-18T14:40:44.404Z",
+  "sortKey": "7140",
+  "type": "IMAGE",
+  "isSender": false,
+  "isDeleted": false,
+  "mentions": [],
+  "attachments": [
+    {
+      "id": "mxc://example.invalid/GifThumbsUpBike8Jj6Hh4Gg2",
+      "type": "img",
+      "mimeType": "image/gif",
+      "fileName": "thumbs-up-bike.gif",
+      "fileSize": 932112,
+      "isGif": true,
+      "isSticker": false,
+      "size": {
+        "width": 498,
+        "height": 280
+      },
+      "srcURL": "mxc://example.invalid/GifThumbsUpBike8Jj6Hh4Gg2"
+    }
+  ],
+  "isUnread": false
+}

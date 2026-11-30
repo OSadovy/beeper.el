@@ -1,0 +1,19 @@
+{
+  "message": "Invalid input",
+  "code": "VALIDATION_ERROR",
+  "details": {
+    "issues": [
+      {
+        "code": "too_big",
+        "maximum": 200,
+        "type": "number",
+        "inclusive": true,
+        "exact": false,
+        "message": "Number must be less than or equal to 200",
+        "path": [
+          "limit"
+        ]
+      }
+    ]
+  }
+}

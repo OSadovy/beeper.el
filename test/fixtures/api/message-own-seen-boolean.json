@@ -1,0 +1,15 @@
+{
+  "id": "912",
+  "chatID": "!SgBobDm9Hj3Kl7Mn1Pq5:beeper.local",
+  "accountID": "signal.5f0c1a2e-7b3d-4e91-a0c4-0000000a11ce",
+  "senderID": "@alice-example:beeper.com",
+  "senderName": "Alice Example",
+  "timestamp": "2026-11-18T11:01:10.100Z",
+  "sortKey": "912",
+  "type": "TEXT",
+  "text": "Bringing the rope",
+  "isSender": true,
+  "isDeleted": false,
+  "mentions": [],
+  "seen": true
+}

@@ -1,0 +1,326 @@
+{
+  "items": [
+    {
+      "id": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+      "localChatID": "412",
+      "accountID": "whatsapp.15550000001",
+      "network": "WhatsApp",
+      "title": "Home chat 🏡",
+      "description": "Plans, photos and recipes",
+      "imgURL": "mxc://example.invalid/FamGrpAvatarZx81Lp0Qw3Er",
+      "type": "group",
+      "isReadOnly": false,
+      "participants": {
+        "items": [
+          {
+            "id": "@alice-example:beeper.com",
+            "fullName": "Alice Example",
+            "cannotMessage": false,
+            "isSelf": true,
+            "isAdmin": true,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000002:beeper.local",
+            "phoneNumber": "+15550000002",
+            "fullName": "Bob Tester",
+            "imgURL": "mxc://example.invalid/BobAvatarQ1w2E3r4T5y6U7i8O9p0",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000003:beeper.local",
+            "phoneNumber": "+15550000003",
+            "fullName": "Ophelia Quill",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": true,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000004:beeper.local",
+            "phoneNumber": "+15550000004",
+            "fullName": "🌻 Sunny",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000005:beeper.local",
+            "phoneNumber": "+15550000005",
+            "fullName": "Theo Testwell",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          }
+        ],
+        "hasMore": false,
+        "total": 5
+      },
+      "lastActivity": "2026-11-18T19:42:07.512Z",
+      "unreadCount": 3,
+      "unreadMentionsCount": 1,
+      "lastReadMessageSortKey": "2236",
+      "draft": null,
+      "reminder": null,
+      "snooze": null,
+      "isArchived": false,
+      "isMarkedUnread": false,
+      "isMuted": false,
+      "isPinned": true,
+      "isLowPriority": false,
+      "labels": [
+        {
+          "id": "!LbFamQ7xT2vN9pK4wR1z:beeper.local",
+          "name": "Family"
+        }
+      ],
+      "messageExpirySeconds": null,
+      "capabilities": {
+        "formatting": {
+          "blockquote": 2,
+          "bold": 2,
+          "code_block": 2,
+          "inline_code": 2,
+          "italic": 2,
+          "ordered_list": 2,
+          "strikethrough": 2,
+          "unordered_list": 2,
+          "user_link": 2
+        },
+        "attachments": {
+          "m.image": {
+            "mimeTypes": {
+              "image/jpeg": 2,
+              "image/png": 1,
+              "image/webp": 1
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 16777216,
+            "viewLimitedTypes": []
+          },
+          "m.video": {
+            "mimeTypes": {
+              "video/mp4": 2,
+              "video/3gpp": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 104857600,
+            "viewLimitedTypes": []
+          },
+          "m.file": {
+            "mimeTypes": {
+              "*/*": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 2147483648,
+            "viewLimitedTypes": []
+          },
+          "org.matrix.msc3245.voice": {
+            "mimeTypes": {
+              "audio/ogg; codecs=opus": 2
+            },
+            "maxSize": 16777216,
+            "viewLimitedTypes": []
+          }
+        },
+        "maxTextLength": 65536,
+        "locationMessage": 2,
+        "poll": 2,
+        "reply": 2,
+        "edit": 2,
+        "editMaxAge": 900,
+        "delete": 2,
+        "deleteMaxAge": 172800,
+        "deleteForMe": true,
+        "reaction": 2,
+        "reactionCount": 1,
+        "disappearingTimer": {
+          "types": [
+            "afterSend"
+          ],
+          "timers": [
+            86400000,
+            604800000,
+            7776000000
+          ]
+        },
+        "readReceipts": true,
+        "typingNotifications": true,
+        "archive": true,
+        "markAsUnread": true,
+        "deleteChat": true,
+        "participantActions": {
+          "invite": 2,
+          "kick": 2
+        },
+        "state": {
+          "disappearingTimer": {
+            "level": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "!WaMktGrp4Ty7Ui0Op3As:beeper.local",
+      "localChatID": "64",
+      "accountID": "whatsapp.15550000001",
+      "network": "WhatsApp",
+      "title": "Weekend market 🥕",
+      "description": "",
+      "imgURL": null,
+      "type": "group",
+      "isReadOnly": false,
+      "participants": {
+        "items": [
+          {
+            "id": "@alice-example:beeper.com",
+            "fullName": "Alice Example",
+            "cannotMessage": false,
+            "isSelf": true,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000005:beeper.local",
+            "phoneNumber": "+15550000005",
+            "fullName": "Theo Testwell",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000004:beeper.local",
+            "phoneNumber": "+15550000004",
+            "fullName": "🌻 Sunny",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          }
+        ],
+        "hasMore": false,
+        "total": 3
+      },
+      "lastActivity": "2026-08-01T05:15:45.002Z",
+      "unreadCount": 0,
+      "unreadMentionsCount": 0,
+      "lastReadMessageSortKey": "77",
+      "draft": null,
+      "reminder": null,
+      "snooze": null,
+      "isArchived": false,
+      "isMarkedUnread": false,
+      "isMuted": false,
+      "isPinned": false,
+      "isLowPriority": true,
+      "messageExpirySeconds": null,
+      "capabilities": {
+        "formatting": {
+          "blockquote": 2,
+          "bold": 2,
+          "code_block": 2,
+          "inline_code": 2,
+          "italic": 2,
+          "ordered_list": 2,
+          "strikethrough": 2,
+          "unordered_list": 2,
+          "user_link": 2
+        },
+        "attachments": {
+          "m.image": {
+            "mimeTypes": {
+              "image/jpeg": 2,
+              "image/png": 1,
+              "image/webp": 1
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 16777216,
+            "viewLimitedTypes": []
+          },
+          "m.video": {
+            "mimeTypes": {
+              "video/mp4": 2,
+              "video/3gpp": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 104857600,
+            "viewLimitedTypes": []
+          },
+          "m.file": {
+            "mimeTypes": {
+              "*/*": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 2147483648,
+            "viewLimitedTypes": []
+          },
+          "org.matrix.msc3245.voice": {
+            "mimeTypes": {
+              "audio/ogg; codecs=opus": 2
+            },
+            "maxSize": 16777216,
+            "viewLimitedTypes": []
+          }
+        },
+        "maxTextLength": 65536,
+        "locationMessage": 2,
+        "poll": 2,
+        "reply": 2,
+        "edit": 2,
+        "editMaxAge": 900,
+        "delete": 2,
+        "deleteMaxAge": 172800,
+        "deleteForMe": true,
+        "reaction": 2,
+        "reactionCount": 1,
+        "disappearingTimer": {
+          "types": [
+            "afterSend"
+          ],
+          "timers": [
+            86400000,
+            604800000,
+            7776000000
+          ]
+        },
+        "readReceipts": true,
+        "typingNotifications": true,
+        "archive": true,
+        "markAsUnread": true,
+        "deleteChat": true,
+        "participantActions": {
+          "invite": 2,
+          "kick": 2
+        },
+        "state": {
+          "disappearingTimer": {
+            "level": 2
+          }
+        }
+      }
+    }
+  ],
+  "hasMore": true,
+  "oldestCursor": "eyJzY29yZSI6MSwidHMiOjE3ODU1NjEzNDUwMDIsImlkIjoiIVdhTWt0R3JwNFR5N1VpME9wM0FzOmJlZXBlci5sb2NhbCJ9",
+  "newestCursor": "eyJzY29yZSI6MiwidHMiOjE3OTUwMzA5Mjc1MTIsImlkIjoiIVdhRmFtR3JwQTFiMkMzZDRFNWY2OmJlZXBlci5sb2NhbCJ9"
+}

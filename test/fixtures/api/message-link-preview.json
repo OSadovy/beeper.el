@@ -1,0 +1,27 @@
+{
+  "id": "8800",
+  "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+  "accountID": "discordgo.1100000000000000001",
+  "senderID": "@discordgo_1100000000000000021:beeper.local",
+  "senderName": "Wheel Wizard 01",
+  "timestamp": "2026-11-18T14:44:02.110Z",
+  "sortKey": "7141",
+  "type": "TEXT",
+  "text": "<a href=\"https://example.org/tyre-pressure\">https://example.org/tyre-pressure</a>",
+  "isSender": false,
+  "isDeleted": false,
+  "mentions": [],
+  "links": [
+    {
+      "url": "https://example.org/tyre-pressure",
+      "title": "Tyre pressure calculator",
+      "summary": "Work out the right pressure for your weight and tyre width.",
+      "img": "file:///home/alice/.beeper/profiles/server/server/media/example.invalid/LinkImgTyreCalc5Ss7Dd9Ff",
+      "imgSize": {
+        "height": 630,
+        "width": 1200
+      }
+    }
+  ],
+  "isUnread": true
+}

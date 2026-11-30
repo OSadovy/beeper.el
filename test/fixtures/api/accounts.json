@@ -1,0 +1,97 @@
+[
+  {
+    "accountID": "matrix",
+    "loginID": "@alice-example:beeper.com",
+    "bridge": {
+      "id": "matrix",
+      "type": "matrix",
+      "provider": "cloud"
+    },
+    "network": "Beeper",
+    "user": {
+      "id": "@alice-example:beeper.com",
+      "email": "alice@example.com",
+      "fullName": "Alice Example",
+      "displayText": "Alice Example",
+      "username": "alice-example:beeper.com",
+      "isSelf": true
+    },
+    "status": "connected"
+  },
+  {
+    "accountID": "discordgo.1100000000000000001",
+    "loginID": "1100000000000000001",
+    "bridge": {
+      "id": "discordgo",
+      "type": "discordgo",
+      "provider": "cloud"
+    },
+    "network": "Discord",
+    "user": {
+      "id": "1100000000000000001",
+      "imgURL": "mxc://example.invalid/AliceDiscordAvatarKq2Wn5Xc8",
+      "email": "alice@example.com",
+      "fullName": "Alice",
+      "phoneNumber": "+15550000001",
+      "displayText": "@alice_example",
+      "username": "alice_example",
+      "isSelf": true
+    },
+    "status": "connected"
+  },
+  {
+    "accountID": "local-viber_ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge",
+    "loginID": "ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge",
+    "bridge": {
+      "id": "local-viber",
+      "type": "viber",
+      "provider": "local"
+    },
+    "network": "Viber",
+    "user": {
+      "id": "ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge",
+      "fullName": "Alice",
+      "phoneNumber": "+15550000001",
+      "displayText": "+1 555 000 0001",
+      "isSelf": true
+    },
+    "status": "connected"
+  },
+  {
+    "accountID": "whatsapp.15550000001",
+    "loginID": "15550000001",
+    "bridge": {
+      "id": "whatsapp",
+      "type": "whatsapp",
+      "provider": "cloud"
+    },
+    "network": "WhatsApp",
+    "user": {
+      "id": "15550000001",
+      "fullName": "Alice Example",
+      "phoneNumber": "+15550000001",
+      "displayText": "+1 555-000-0001",
+      "isSelf": true
+    },
+    "status": "connected"
+  },
+  {
+    "accountID": "signal.5f0c1a2e-7b3d-4e91-a0c4-0000000a11ce",
+    "loginID": "5f0c1a2e-7b3d-4e91-a0c4-0000000a11ce",
+    "bridge": {
+      "id": "signal",
+      "type": "signal",
+      "provider": "cloud"
+    },
+    "network": "Signal",
+    "user": {
+      "id": "5f0c1a2e-7b3d-4e91-a0c4-0000000a11ce",
+      "fullName": "Alice Example",
+      "phoneNumber": "+15550000001",
+      "displayText": "+1 555-000-0001",
+      "isSelf": true
+    },
+    "status": "reconnect_required",
+    "statusText": "You were logged out from your phone. Link this device again."
+  }
+]

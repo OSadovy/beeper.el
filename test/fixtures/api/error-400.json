@@ -1,0 +1,20 @@
+{
+  "message": "Invalid input",
+  "code": "VALIDATION_ERROR",
+  "details": {
+    "issues": [
+      {
+        "received": "sideways",
+        "code": "invalid_enum_value",
+        "options": [
+          "after",
+          "before"
+        ],
+        "path": [
+          "direction"
+        ],
+        "message": "Invalid enum value. Expected 'after' | 'before', received 'sideways'"
+      }
+    ]
+  }
+}

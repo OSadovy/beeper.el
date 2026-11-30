@@ -1,0 +1,36 @@
+{
+  "id": "8802",
+  "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+  "accountID": "discordgo.1100000000000000001",
+  "senderID": "@discordgo_1100000000000000010:beeper.local",
+  "senderName": "Mikko 🚲",
+  "timestamp": "2026-11-18T14:50:30.300Z",
+  "sortKey": "7143",
+  "type": "TEXT",
+  "text": "Fixed it! Wheel spins true now",
+  "isSender": false,
+  "isDeleted": false,
+  "mentions": [],
+  "reactions": [
+    {
+      "id": "@alice-example:beeper.com🎉",
+      "participantID": "@alice-example:beeper.com",
+      "emoji": true,
+      "reactionKey": "🎉"
+    },
+    {
+      "id": "@discordgo_1100000000000000021:beeper.local🔥",
+      "participantID": "@discordgo_1100000000000000021:beeper.local",
+      "emoji": true,
+      "reactionKey": "🔥"
+    },
+    {
+      "id": "@discordgo_1100000000000000022:beeper.localmxc://example.invalid/EmoteWrenchSpin7Hk2",
+      "participantID": "@discordgo_1100000000000000022:beeper.local",
+      "emoji": false,
+      "reactionKey": "wrench_spin",
+      "imgURL": "mxc://example.invalid/EmoteWrenchSpin7Hk2"
+    }
+  ],
+  "isUnread": true
+}

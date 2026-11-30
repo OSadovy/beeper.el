@@ -1,0 +1,34 @@
+{
+  "id": "8795",
+  "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+  "accountID": "discordgo.1100000000000000001",
+  "senderID": "@discordgo_1100000000000000010:beeper.local",
+  "senderName": "Mikko 🚲",
+  "timestamp": "2026-11-18T14:20:00.640Z",
+  "sortKey": "7136",
+  "type": "VIDEO",
+  "text": "how it should sound after",
+  "isSender": false,
+  "isDeleted": false,
+  "mentions": [],
+  "attachments": [
+    {
+      "id": "mxc://example.invalid/VidHubSpinW3e5R7t9Y1u3I5",
+      "type": "video",
+      "mimeType": "video/mp4",
+      "fileName": "hub-spin.mp4",
+      "fileSize": 3145728,
+      "isGif": false,
+      "isSticker": false,
+      "isVoiceNote": false,
+      "duration": 12.48,
+      "posterImg": "mxc://example.invalid/VidHubSpinPosterK2l4Z6x8",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "srcURL": "mxc://example.invalid/VidHubSpinW3e5R7t9Y1u3I5"
+    }
+  ],
+  "isUnread": false
+}

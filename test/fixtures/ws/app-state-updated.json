@@ -1,0 +1,30 @@
+{
+  "type": "app.state.updated",
+  "seq": 1,
+  "ts": "2026-11-18T20:10:00.737Z",
+  "appState": {
+    "state": "ready",
+    "matrix": {
+      "userID": "@alice-example:beeper.com",
+      "deviceID": "ABCDEFGHIJ",
+      "homeserver": "https://matrix.beeper.com/"
+    },
+    "e2ee": {
+      "initialized": true,
+      "secretStorage": true,
+      "crossSigning": true,
+      "verified": true,
+      "secrets": {
+        "masterKey": true,
+        "selfSigningKey": true,
+        "userSigningKey": true,
+        "megolmBackupKey": true,
+        "recoveryKey": true
+      },
+      "keyBackup": true,
+      "firstSyncDone": true,
+      "hasBackedUpRecoveryKey": false,
+      "recoveryKeyGeneratedAt": 1767225600000
+    }
+  }
+}

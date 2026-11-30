@@ -1,0 +1,42 @@
+{
+  "id": "9150",
+  "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+  "accountID": "whatsapp.15550000001",
+  "senderID": "@whatsapp_15550000003:beeper.local",
+  "senderName": "Ophelia Quill",
+  "timestamp": "2026-11-18T20:00:00.200Z",
+  "sortKey": "2240",
+  "type": "POLL",
+  "text": "Paint day for the fence?",
+  "isSender": false,
+  "isUnread": true,
+  "poll": {
+    "question": "Paint day for the fence?",
+    "kind": "disclosed",
+    "maxSelections": 1,
+    "isFinal": false,
+    "answers": [
+      {
+        "id": "opt-sat",
+        "text": "Saturday"
+      },
+      {
+        "id": "opt-sun",
+        "text": "Sunday"
+      },
+      {
+        "id": "opt-next",
+        "text": "Next weekend"
+      }
+    ],
+    "responses": {
+      "opt-sat": [
+        "@whatsapp_15550000002:beeper.local",
+        "@alice-example:beeper.com"
+      ],
+      "opt-sun": [
+        "@whatsapp_15550000005:beeper.local"
+      ]
+    }
+  }
+}

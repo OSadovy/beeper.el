@@ -1,0 +1,9 @@
+{
+  "type": "chat.typing",
+  "seq": 6,
+  "ts": "2026-11-18T20:09:01.250Z",
+  "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+  "participantID": "@whatsapp_15550000003:beeper.local",
+  "typing": true,
+  "durationMs": 60000
+}

@@ -1,0 +1,1261 @@
+{
+  "items": [
+    {
+      "id": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+      "localChatID": "412",
+      "accountID": "whatsapp.15550000001",
+      "network": "WhatsApp",
+      "title": "Home chat 🏡",
+      "description": "Plans, photos and recipes",
+      "imgURL": "mxc://example.invalid/FamGrpAvatarZx81Lp0Qw3Er",
+      "type": "group",
+      "isReadOnly": false,
+      "participants": {
+        "items": [
+          {
+            "id": "@alice-example:beeper.com",
+            "fullName": "Alice Example",
+            "cannotMessage": false,
+            "isSelf": true,
+            "isAdmin": true,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000002:beeper.local",
+            "phoneNumber": "+15550000002",
+            "fullName": "Bob Tester",
+            "imgURL": "mxc://example.invalid/BobAvatarQ1w2E3r4T5y6U7i8O9p0",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000003:beeper.local",
+            "phoneNumber": "+15550000003",
+            "fullName": "Ophelia Quill",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": true,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000004:beeper.local",
+            "phoneNumber": "+15550000004",
+            "fullName": "🌻 Sunny",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000005:beeper.local",
+            "phoneNumber": "+15550000005",
+            "fullName": "Theo Testwell",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          }
+        ],
+        "hasMore": false,
+        "total": 5
+      },
+      "lastActivity": "2026-11-18T19:42:07.512Z",
+      "unreadCount": 3,
+      "unreadMentionsCount": 1,
+      "lastReadMessageSortKey": "2236",
+      "draft": null,
+      "reminder": null,
+      "snooze": null,
+      "isArchived": false,
+      "isMarkedUnread": false,
+      "isMuted": false,
+      "isPinned": true,
+      "isLowPriority": false,
+      "labels": [
+        {
+          "id": "!LbFamQ7xT2vN9pK4wR1z:beeper.local",
+          "name": "Family"
+        }
+      ],
+      "messageExpirySeconds": null,
+      "capabilities": {
+        "formatting": {
+          "blockquote": 2,
+          "bold": 2,
+          "code_block": 2,
+          "inline_code": 2,
+          "italic": 2,
+          "ordered_list": 2,
+          "strikethrough": 2,
+          "unordered_list": 2,
+          "user_link": 2
+        },
+        "attachments": {
+          "m.image": {
+            "mimeTypes": {
+              "image/jpeg": 2,
+              "image/png": 1,
+              "image/webp": 1
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 16777216,
+            "viewLimitedTypes": []
+          },
+          "m.video": {
+            "mimeTypes": {
+              "video/mp4": 2,
+              "video/3gpp": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 104857600,
+            "viewLimitedTypes": []
+          },
+          "m.file": {
+            "mimeTypes": {
+              "*/*": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 2147483648,
+            "viewLimitedTypes": []
+          },
+          "org.matrix.msc3245.voice": {
+            "mimeTypes": {
+              "audio/ogg; codecs=opus": 2
+            },
+            "maxSize": 16777216,
+            "viewLimitedTypes": []
+          }
+        },
+        "maxTextLength": 65536,
+        "locationMessage": 2,
+        "poll": 2,
+        "reply": 2,
+        "edit": 2,
+        "editMaxAge": 900,
+        "delete": 2,
+        "deleteMaxAge": 172800,
+        "deleteForMe": true,
+        "reaction": 2,
+        "reactionCount": 1,
+        "disappearingTimer": {
+          "types": [
+            "afterSend"
+          ],
+          "timers": [
+            86400000,
+            604800000,
+            7776000000
+          ]
+        },
+        "readReceipts": true,
+        "typingNotifications": true,
+        "archive": true,
+        "markAsUnread": true,
+        "deleteChat": true,
+        "participantActions": {
+          "invite": 2,
+          "kick": 2
+        },
+        "state": {
+          "disappearingTimer": {
+            "level": 2
+          }
+        }
+      },
+      "preview": {
+        "id": "9142",
+        "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+        "accountID": "whatsapp.15550000001",
+        "senderID": "@whatsapp_15550000003:beeper.local",
+        "senderName": "Ophelia Quill",
+        "timestamp": "2026-11-18T19:42:07.512Z",
+        "sortKey": "2239",
+        "text": "Who is buying bread? 🥖",
+        "isSender": false,
+        "isUnread": true
+      }
+    },
+    {
+      "id": "!VbOlnK8sQ2mX7rT4pW9zLc3Hn:ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge.local-viber.localhost",
+      "localChatID": "388",
+      "accountID": "local-viber_ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge",
+      "network": "Viber",
+      "title": "Éva Øberg",
+      "description": "",
+      "imgURL": "/home/alice/.beeper/profiles/server/server/local-viber/media/7b2e9d4c1a8f3e6b5d0c2a9f8e1b4d7c3a6f9e2b",
+      "type": "single",
+      "isReadOnly": false,
+      "participants": {
+        "items": [
+          {
+            "id": "@alice-example:beeper.com",
+            "fullName": "Alice",
+            "cannotMessage": false,
+            "isSelf": true,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@Xk2-Ff7QpL0aZr9_mWc4Tn8sYe1Hd5Uj3Gb6Vq0Rt2Pz7Lw4Ns9Ky1Mx:local-viber.localhost",
+            "fullName": "Éva Øberg",
+            "imgURL": "file:///home/alice/.beeper/profiles/server/server/local-viber/media/0e5d1f9a7c3b8e2d4f6a1c9b7e3d5f8a2c4e6b1d",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          }
+        ],
+        "hasMore": false,
+        "total": 2
+      },
+      "lastActivity": "2026-11-18T17:05:44.031Z",
+      "unreadCount": 1,
+      "unreadMentionsCount": 0,
+      "lastReadMessageSortKey": "452600000003118",
+      "draft": {
+        "text": "<p>Tomorrow at 9 at the station?</p>"
+      },
+      "reminder": null,
+      "snooze": null,
+      "isArchived": false,
+      "isMarkedUnread": false,
+      "isMuted": false,
+      "isPinned": false,
+      "isLowPriority": false,
+      "messageExpirySeconds": null,
+      "capabilities": {
+        "formatting": {
+          "bold": 2,
+          "code_block": 2,
+          "inline_code": 2,
+          "italic": 2,
+          "ordered_list": 1,
+          "strikethrough": 2,
+          "underline": 2,
+          "unordered_list": 1,
+          "user_link": 2
+        },
+        "attachments": {
+          "fi.mau.gif": {
+            "mimeTypes": {
+              "image/gif": 2,
+              "video/mp4": 1
+            },
+            "caption": 2,
+            "maxCaptionLength": 30000,
+            "maxSize": 2147483648
+          },
+          "m.audio": {
+            "mimeTypes": {
+              "audio/*": 1
+            },
+            "maxSize": 2147483648
+          },
+          "m.file": {
+            "mimeTypes": {
+              "*/*": 2
+            },
+            "maxSize": 2147483648
+          },
+          "m.image": {
+            "mimeTypes": {
+              "image/bmp": 1,
+              "image/gif": 2,
+              "image/heic": -2,
+              "image/heif": -2,
+              "image/jpeg": 2,
+              "image/png": 2,
+              "image/tiff": 1,
+              "image/webp": 1
+            },
+            "caption": 2,
+            "maxCaptionLength": 30000,
+            "maxSize": 2147483648
+          },
+          "m.sticker": {
+            "mimeTypes": {
+              "image/gif": 1,
+              "image/jpeg": 1,
+              "image/png": 1,
+              "image/svg+xml": 1,
+              "image/webp": 1
+            },
+            "maxSize": 2147483648
+          },
+          "m.video": {
+            "mimeTypes": {
+              "video/mp4": 1,
+              "video/quicktime": 1,
+              "video/webm": 1
+            },
+            "caption": 2,
+            "maxCaptionLength": 30000,
+            "maxSize": 2147483648
+          },
+          "org.matrix.msc3245.voice": {
+            "mimeTypes": {
+              "audio/mp4": 1,
+              "audio/ogg": 1,
+              "audio/ogg; codecs=opus": 1,
+              "audio/webm": 1
+            },
+            "maxSize": 2147483648
+          }
+        },
+        "locationMessage": 2,
+        "reply": 1,
+        "edit": 2,
+        "delete": 2,
+        "reaction": 2,
+        "reactionCount": 1,
+        "allowedReactions": [
+          "👍",
+          "❤️",
+          "😂",
+          "😮",
+          "😢",
+          "😡"
+        ],
+        "disappearingTimer": {
+          "types": [
+            "afterReadByRecipient"
+          ],
+          "timers": [
+            10000,
+            60000,
+            3600000,
+            86400000
+          ]
+        },
+        "deleteChat": true,
+        "state": {
+          "disappearingTimer": {
+            "level": 2
+          }
+        }
+      },
+      "preview": {
+        "id": "6120",
+        "chatID": "!VbOlnK8sQ2mX7rT4pW9zLc3Hn:ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge.local-viber.localhost",
+        "accountID": "local-viber_ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge",
+        "senderID": "@Xk2-Ff7QpL0aZr9_mWc4Tn8sYe1Hd5Uj3Gb6Vq0Rt2Pz7Lw4Ns9Ky1Mx:local-viber.localhost",
+        "senderName": "Éva Øberg",
+        "timestamp": "2026-11-18T17:05:44.031Z",
+        "sortKey": "452600000003119",
+        "text": "Thank you! See you tomorrow",
+        "isSender": false,
+        "isUnread": true
+      }
+    },
+    {
+      "id": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+      "localChatID": "377",
+      "accountID": "discordgo.1100000000000000001",
+      "network": "Discord",
+      "title": "#bike-repair",
+      "description": "Fixing bikes together. Be kind, post photos.",
+      "imgURL": null,
+      "type": "group",
+      "isReadOnly": false,
+      "participants": {
+        "items": [
+          {
+            "id": "@discordgo_1100000000000000010:beeper.local",
+            "username": "mikko_spokes",
+            "fullName": "Mikko 🚲",
+            "imgURL": "mxc://example.invalid/MikkoAvatarGh5Jk8Lz2Xc",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000011:beeper.local",
+            "fullName": "Spoke Counter",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": true
+          },
+          {
+            "id": "@alice-example:beeper.com",
+            "fullName": "alice_example",
+            "cannotMessage": false,
+            "isSelf": true,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000021:beeper.local",
+            "fullName": "Wheel Wizard 01",
+            "imgURL": "mxc://example.invalid/DiscordMember01AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000022:beeper.local",
+            "fullName": "Wheel Wizard 02",
+            "imgURL": "mxc://example.invalid/DiscordMember02AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000023:beeper.local",
+            "fullName": "Wheel Wizard 03",
+            "imgURL": "mxc://example.invalid/DiscordMember03AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000024:beeper.local",
+            "fullName": "Wheel Wizard 04",
+            "imgURL": "mxc://example.invalid/DiscordMember04AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000025:beeper.local",
+            "fullName": "Wheel Wizard 05",
+            "imgURL": "mxc://example.invalid/DiscordMember05AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000026:beeper.local",
+            "fullName": "Wheel Wizard 06",
+            "imgURL": "mxc://example.invalid/DiscordMember06AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000027:beeper.local",
+            "fullName": "Wheel Wizard 07",
+            "imgURL": "mxc://example.invalid/DiscordMember07AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000028:beeper.local",
+            "fullName": "Wheel Wizard 08",
+            "imgURL": "mxc://example.invalid/DiscordMember08AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000029:beeper.local",
+            "fullName": "Wheel Wizard 09",
+            "imgURL": "mxc://example.invalid/DiscordMember09AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000030:beeper.local",
+            "fullName": "Wheel Wizard 10",
+            "imgURL": "mxc://example.invalid/DiscordMember10AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000031:beeper.local",
+            "fullName": "Wheel Wizard 11",
+            "imgURL": "mxc://example.invalid/DiscordMember11AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000032:beeper.local",
+            "fullName": "Wheel Wizard 12",
+            "imgURL": "mxc://example.invalid/DiscordMember12AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000033:beeper.local",
+            "fullName": "Wheel Wizard 13",
+            "imgURL": "mxc://example.invalid/DiscordMember13AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000034:beeper.local",
+            "fullName": "Wheel Wizard 14",
+            "imgURL": "mxc://example.invalid/DiscordMember14AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000035:beeper.local",
+            "fullName": "Wheel Wizard 15",
+            "imgURL": "mxc://example.invalid/DiscordMember15AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000036:beeper.local",
+            "fullName": "Wheel Wizard 16",
+            "imgURL": "mxc://example.invalid/DiscordMember16AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000037:beeper.local",
+            "fullName": "Wheel Wizard 17",
+            "imgURL": "mxc://example.invalid/DiscordMember17AvatarPq7Ws",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          }
+        ],
+        "hasMore": true,
+        "total": 24
+      },
+      "lastActivity": "2026-11-18T15:30:12.900Z",
+      "unreadCount": 12,
+      "unreadMentionsCount": 2,
+      "lastReadMessageSortKey": "7140",
+      "draft": null,
+      "reminder": null,
+      "snooze": null,
+      "isArchived": false,
+      "isMarkedUnread": false,
+      "isMuted": false,
+      "isPinned": false,
+      "isLowPriority": false,
+      "messageExpirySeconds": null,
+      "capabilities": {
+        "formatting": {
+          "at_room_mention": 0,
+          "blockquote": 2,
+          "bold": 2,
+          "code_block": 2,
+          "code_block.syntax_highlighting": 2,
+          "custom_emoji": 0,
+          "event_link": 0,
+          "inline_code": 2,
+          "inline_link": 2,
+          "italic": 2,
+          "ordered_list": 2,
+          "ordered_list.jump_value": 0,
+          "ordered_list.start": 2,
+          "room_link": 0,
+          "strikethrough": 2,
+          "unordered_list": 2,
+          "user_link": 2
+        },
+        "attachments": {
+          "fi.mau.gif": {
+            "mimeTypes": {
+              "image/gif": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          },
+          "m.audio": {
+            "mimeTypes": {
+              "audio/*": 1,
+              "audio/mpeg": 2,
+              "audio/wav": 2,
+              "audio/webm": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          },
+          "m.file": {
+            "mimeTypes": {
+              "*/*": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          },
+          "m.image": {
+            "mimeTypes": {
+              "image/*": 1,
+              "image/gif": 2,
+              "image/jpeg": 2,
+              "image/png": 2,
+              "image/webp": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          },
+          "m.video": {
+            "mimeTypes": {
+              "video/*": 1,
+              "video/mp4": 2,
+              "video/webm": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          },
+          "org.matrix.msc3245.voice": {
+            "mimeTypes": {
+              "audio/*": 1,
+              "audio/ogg": 2,
+              "audio/ogg; codecs=opus": 2,
+              "audio/webm": 2,
+              "audio/webm; codecs=opus": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          }
+        },
+        "maxTextLength": 2000,
+        "thread": 2,
+        "reply": 2,
+        "edit": 2,
+        "delete": 2,
+        "reaction": 2
+      },
+      "preview": {
+        "id": "8811",
+        "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+        "accountID": "discordgo.1100000000000000001",
+        "senderID": "@discordgo_1100000000000000010:beeper.local",
+        "senderName": "Mikko 🚲",
+        "timestamp": "2026-11-18T15:30:12.900Z",
+        "sortKey": "7152",
+        "text": "Anyone got a spare 10&nbsp;mm cone wrench?",
+        "isSender": false,
+        "isUnread": true
+      }
+    },
+    {
+      "id": "!SgBobDm9Hj3Kl7Mn1Pq5:beeper.local",
+      "localChatID": "351",
+      "accountID": "signal.5f0c1a2e-7b3d-4e91-a0c4-0000000a11ce",
+      "network": "Signal",
+      "title": "Bob Tester",
+      "description": "",
+      "imgURL": null,
+      "type": "single",
+      "isReadOnly": false,
+      "participants": {
+        "items": [
+          {
+            "id": "@alice-example:beeper.com",
+            "fullName": "Alice Example",
+            "cannotMessage": false,
+            "isSelf": true,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@signal_0b0b7e57-0000-4000-8000-00000000b0b0:beeper.local",
+            "phoneNumber": "+15550000002",
+            "fullName": "Bob Tester",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          }
+        ],
+        "hasMore": false,
+        "total": 2
+      },
+      "lastActivity": "2026-11-18T11:00:00.004Z",
+      "unreadCount": 0,
+      "unreadMentionsCount": 0,
+      "lastReadMessageSortKey": "905",
+      "draft": null,
+      "reminder": null,
+      "snooze": null,
+      "isArchived": false,
+      "isMarkedUnread": true,
+      "isMuted": false,
+      "isPinned": false,
+      "isLowPriority": false,
+      "messageExpirySeconds": 604800,
+      "capabilities": {
+        "formatting": {
+          "bold": 2,
+          "inline_code": 2,
+          "italic": 2,
+          "strikethrough": 2,
+          "user_link": 2
+        },
+        "attachments": {
+          "m.file": {
+            "mimeTypes": {
+              "*/*": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 104857600,
+            "viewLimitedTypes": []
+          },
+          "m.image": {
+            "mimeTypes": {
+              "image/*": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 104857600,
+            "viewLimitedTypes": []
+          }
+        },
+        "maxTextLength": 2000,
+        "reply": 2,
+        "edit": 2,
+        "editMaxCount": 10,
+        "editMaxAge": 86400,
+        "delete": 2,
+        "deleteMaxAge": 86400,
+        "reaction": 2,
+        "reactionCount": 1,
+        "disappearingTimer": {
+          "types": [
+            "afterRead"
+          ],
+          "timers": [
+            30000,
+            300000,
+            3600000,
+            86400000,
+            604800000
+          ]
+        },
+        "readReceipts": true,
+        "typingNotifications": true,
+        "state": {
+          "disappearingTimer": {
+            "level": 2
+          }
+        }
+      },
+      "preview": {
+        "id": "911",
+        "chatID": "!SgBobDm9Hj3Kl7Mn1Pq5:beeper.local",
+        "accountID": "signal.5f0c1a2e-7b3d-4e91-a0c4-0000000a11ce",
+        "senderID": "@alice-example:beeper.com",
+        "senderName": "Alice Example",
+        "timestamp": "2026-11-18T11:00:00.004Z",
+        "sortKey": "911",
+        "text": "See you at the climbing wall at six",
+        "isSender": true
+      }
+    },
+    {
+      "id": "!Zx9QmT4vLpR2sKw8NbY3cHd7GfJ1eUaXoVi6Mn0BqEt",
+      "localChatID": "7",
+      "accountID": "matrix",
+      "network": "Beeper",
+      "title": "Carol Sample",
+      "description": null,
+      "imgURL": "mxc://example.invalid/CarolAvatarMn4Bv7Cx0Zq2",
+      "type": "single",
+      "isReadOnly": false,
+      "participants": {
+        "items": [
+          {
+            "id": "@alice-example:beeper.com",
+            "fullName": "Alice Example",
+            "cannotMessage": false,
+            "isSelf": true,
+            "isAdmin": true,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@carol-sample:beeper.com",
+            "fullName": "Carol Sample",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": true,
+            "isPending": false,
+            "isNetworkBot": false
+          }
+        ],
+        "hasMore": false,
+        "total": 2
+      },
+      "lastActivity": "2026-11-17T21:13:55.208Z",
+      "unreadCount": 0,
+      "unreadMentionsCount": 0,
+      "lastReadMessageSortKey": "118",
+      "draft": null,
+      "reminder": null,
+      "snooze": null,
+      "isArchived": false,
+      "isMarkedUnread": false,
+      "isMuted": false,
+      "isPinned": true,
+      "isLowPriority": false,
+      "messageExpirySeconds": null,
+      "preview": {
+        "id": "57",
+        "chatID": "!Zx9QmT4vLpR2sKw8NbY3cHd7GfJ1eUaXoVi6Mn0BqEt",
+        "accountID": "matrix",
+        "senderID": "@carol-sample:beeper.com",
+        "senderName": "Carol Sample",
+        "timestamp": "2026-11-17T21:13:55.208Z",
+        "sortKey": "118",
+        "text": "Sent you the invite link",
+        "isSender": false,
+        "isUnread": false
+      }
+    },
+    {
+      "id": "!VbNewsR6tY1uI4oP7aS0dF:ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge.local-viber.localhost",
+      "localChatID": "296",
+      "accountID": "local-viber_ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge",
+      "network": "Viber",
+      "title": "Neighbourhood news 📰",
+      "description": "Notices for residents",
+      "imgURL": null,
+      "type": "group",
+      "isReadOnly": true,
+      "participants": {
+        "items": [
+          {
+            "id": "@alice-example:beeper.com",
+            "fullName": "Alice",
+            "cannotMessage": false,
+            "isSelf": true,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@Ch7Ann3lBotZ9xQ2wE5rT8yU1iO4pA6sD0fG3hJ7kL9zX2cV5bN8mQ1W:local-viber.localhost",
+            "fullName": "District council",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": true,
+            "isPending": false,
+            "isNetworkBot": false
+          }
+        ],
+        "hasMore": false,
+        "total": 2
+      },
+      "lastActivity": "2026-11-17T08:00:31.777Z",
+      "unreadCount": 27,
+      "draft": null,
+      "reminder": null,
+      "snooze": null,
+      "isArchived": false,
+      "isMarkedUnread": false,
+      "isMuted": true,
+      "isPinned": false,
+      "isLowPriority": false,
+      "messageExpirySeconds": null,
+      "capabilities": {},
+      "preview": {
+        "id": "6033",
+        "chatID": "!VbNewsR6tY1uI4oP7aS0dF:ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge.local-viber.localhost",
+        "accountID": "local-viber_ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge",
+        "senderID": "@Ch7Ann3lBotZ9xQ2wE5rT8yU1iO4pA6sD0fG3hJ7kL9zX2cV5bN8mQ1W:local-viber.localhost",
+        "senderName": "District council",
+        "timestamp": "2026-11-17T08:00:31.777Z",
+        "sortKey": "452600000002231",
+        "text": "Water off on Thursday from 10:00 to 14:00",
+        "isSender": false
+      }
+    },
+    {
+      "id": "!WaDylDm7Rt3Yu8Io2Pa6:beeper.local",
+      "localChatID": "233",
+      "accountID": "whatsapp.15550000001",
+      "network": "WhatsApp",
+      "title": "Dylan Trial",
+      "description": "",
+      "imgURL": null,
+      "type": "single",
+      "isReadOnly": false,
+      "participants": {
+        "items": [
+          {
+            "id": "@alice-example:beeper.com",
+            "fullName": "Alice Example",
+            "cannotMessage": false,
+            "isSelf": true,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@whatsapp_15550000006:beeper.local",
+            "phoneNumber": "+15550000006",
+            "fullName": "Dylan Trial",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          }
+        ],
+        "hasMore": false,
+        "total": 2
+      },
+      "lastActivity": "2026-11-12T09:47:18.335Z",
+      "unreadCount": 0,
+      "unreadMentionsCount": 0,
+      "lastReadMessageSortKey": "512",
+      "draft": null,
+      "reminder": null,
+      "snooze": null,
+      "isArchived": true,
+      "isMarkedUnread": false,
+      "isMuted": false,
+      "isPinned": false,
+      "isLowPriority": false,
+      "messageExpirySeconds": null,
+      "capabilities": {
+        "formatting": {
+          "blockquote": 2,
+          "bold": 2,
+          "code_block": 2,
+          "inline_code": 2,
+          "italic": 2,
+          "ordered_list": 2,
+          "strikethrough": 2,
+          "unordered_list": 2,
+          "user_link": 2
+        },
+        "attachments": {
+          "m.image": {
+            "mimeTypes": {
+              "image/jpeg": 2,
+              "image/png": 1,
+              "image/webp": 1
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 16777216,
+            "viewLimitedTypes": []
+          },
+          "m.video": {
+            "mimeTypes": {
+              "video/mp4": 2,
+              "video/3gpp": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 104857600,
+            "viewLimitedTypes": []
+          },
+          "m.file": {
+            "mimeTypes": {
+              "*/*": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 65536,
+            "maxSize": 2147483648,
+            "viewLimitedTypes": []
+          },
+          "org.matrix.msc3245.voice": {
+            "mimeTypes": {
+              "audio/ogg; codecs=opus": 2
+            },
+            "maxSize": 16777216,
+            "viewLimitedTypes": []
+          }
+        },
+        "maxTextLength": 65536,
+        "locationMessage": 2,
+        "poll": 2,
+        "reply": 2,
+        "edit": 2,
+        "editMaxAge": 900,
+        "delete": 2,
+        "deleteMaxAge": 172800,
+        "deleteForMe": true,
+        "reaction": 2,
+        "reactionCount": 1,
+        "disappearingTimer": {
+          "types": [
+            "afterSend"
+          ],
+          "timers": [
+            86400000,
+            604800000,
+            7776000000
+          ]
+        },
+        "readReceipts": true,
+        "typingNotifications": true,
+        "archive": true,
+        "markAsUnread": true,
+        "deleteChat": true,
+        "state": {
+          "disappearingTimer": {
+            "level": 2
+          }
+        }
+      },
+      "preview": {
+        "id": "515",
+        "chatID": "!WaDylDm7Rt3Yu8Io2Pa6:beeper.local",
+        "accountID": "whatsapp.15550000001",
+        "senderID": "@whatsapp_15550000006:beeper.local",
+        "senderName": "Dylan Trial",
+        "timestamp": "2026-11-12T09:47:18.335Z",
+        "sortKey": "515",
+        "isSender": false,
+        "isUnread": false
+      }
+    },
+    {
+      "id": "!DsLowPri5Gh9Jk3Lm7Np:beeper.local",
+      "localChatID": "190",
+      "accountID": "discordgo.1100000000000000001",
+      "network": "Discord",
+      "title": "#off-topic-memes",
+      "description": "",
+      "imgURL": null,
+      "type": "group",
+      "isReadOnly": false,
+      "participants": {
+        "items": [
+          {
+            "id": "@discordgo_1100000000000000031:beeper.local",
+            "fullName": "Meme Lord 1",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000032:beeper.local",
+            "fullName": "Meme Lord 2",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@discordgo_1100000000000000033:beeper.local",
+            "fullName": "Meme Lord 3",
+            "cannotMessage": false,
+            "isSelf": false,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          },
+          {
+            "id": "@alice-example:beeper.com",
+            "fullName": "alice_example",
+            "cannotMessage": false,
+            "isSelf": true,
+            "isAdmin": false,
+            "isPending": false,
+            "isNetworkBot": false
+          }
+        ],
+        "hasMore": false,
+        "total": 4
+      },
+      "lastActivity": "2026-11-10T23:59:59.999Z",
+      "unreadCount": 140,
+      "unreadMentionsCount": 0,
+      "lastReadMessageSortKey": "3301",
+      "draft": null,
+      "reminder": null,
+      "snooze": null,
+      "isArchived": false,
+      "isMarkedUnread": false,
+      "isMuted": true,
+      "isPinned": false,
+      "isLowPriority": true,
+      "labels": [
+        {
+          "id": "!LbWrkH3mJ8cB5nV0sD6y:beeper.local",
+          "name": "Office"
+        }
+      ],
+      "messageExpirySeconds": null,
+      "capabilities": {
+        "formatting": {
+          "at_room_mention": 0,
+          "blockquote": 2,
+          "bold": 2,
+          "code_block": 2,
+          "code_block.syntax_highlighting": 2,
+          "custom_emoji": 0,
+          "event_link": 0,
+          "inline_code": 2,
+          "inline_link": 2,
+          "italic": 2,
+          "ordered_list": 2,
+          "ordered_list.jump_value": 0,
+          "ordered_list.start": 2,
+          "room_link": 0,
+          "strikethrough": 2,
+          "unordered_list": 2,
+          "user_link": 2
+        },
+        "attachments": {
+          "fi.mau.gif": {
+            "mimeTypes": {
+              "image/gif": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          },
+          "m.audio": {
+            "mimeTypes": {
+              "audio/*": 1,
+              "audio/mpeg": 2,
+              "audio/wav": 2,
+              "audio/webm": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          },
+          "m.file": {
+            "mimeTypes": {
+              "*/*": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          },
+          "m.image": {
+            "mimeTypes": {
+              "image/*": 1,
+              "image/gif": 2,
+              "image/jpeg": 2,
+              "image/png": 2,
+              "image/webp": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          },
+          "m.video": {
+            "mimeTypes": {
+              "video/*": 1,
+              "video/mp4": 2,
+              "video/webm": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          },
+          "org.matrix.msc3245.voice": {
+            "mimeTypes": {
+              "audio/*": 1,
+              "audio/ogg": 2,
+              "audio/ogg; codecs=opus": 2,
+              "audio/webm": 2,
+              "audio/webm; codecs=opus": 2
+            },
+            "caption": 2,
+            "maxCaptionLength": 2000,
+            "maxSize": 10485760,
+            "viewLimitedTypes": []
+          }
+        },
+        "maxTextLength": 2000,
+        "thread": 2,
+        "reply": 2,
+        "edit": 2,
+        "delete": 2,
+        "reaction": 2
+      },
+      "preview": {
+        "id": "3390",
+        "chatID": "!DsLowPri5Gh9Jk3Lm7Np:beeper.local",
+        "accountID": "discordgo.1100000000000000001",
+        "senderID": "@discordgo_1100000000000000099:beeper.local",
+        "senderName": "@discordgo_1100000000000000099:beeper.local",
+        "timestamp": "2026-11-10T23:59:59.999Z",
+        "sortKey": "3412",
+        "text": "when the chain falls off mid climb 💀",
+        "isSender": false,
+        "isUnread": true
+      }
+    }
+  ],
+  "hasMore": true,
+  "oldestCursor": "1794355199999:190",
+  "newestCursor": "1795030927512:412"
+}

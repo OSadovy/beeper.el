@@ -1,0 +1,33 @@
+{
+  "app": {
+    "name": "Beeper",
+    "version": "4.3.352",
+    "bundle_id": "com.automattic.beeper.desktop"
+  },
+  "platform": {
+    "os": "linux",
+    "arch": "x64",
+    "release": "v24.20.0"
+  },
+  "server": {
+    "status": "running",
+    "base_url": "http://127.0.0.1:23374",
+    "port": 23374,
+    "hostname": "127.0.0.1",
+    "remote_access": false,
+    "mcp_enabled": true
+  },
+  "endpoints": {
+    "oauth": {
+      "authorization_endpoint": "http://127.0.0.1:23374/oauth/authorize",
+      "token_endpoint": "http://127.0.0.1:23374/oauth/token",
+      "introspection_endpoint": "http://127.0.0.1:23374/oauth/introspect",
+      "userinfo_endpoint": "http://127.0.0.1:23374/oauth/userinfo",
+      "revocation_endpoint": "http://127.0.0.1:23374/oauth/revoke",
+      "registration_endpoint": "http://127.0.0.1:23374/oauth/register"
+    },
+    "spec": "http://127.0.0.1:23374/v1/spec",
+    "mcp": "http://127.0.0.1:23374/v0/mcp",
+    "ws_events": "http://127.0.0.1:23374/v1/ws"
+  }
+}

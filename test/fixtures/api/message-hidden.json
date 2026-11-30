@@ -1,0 +1,14 @@
+{
+  "id": "8806",
+  "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+  "accountID": "discordgo.1100000000000000001",
+  "senderID": "@alice-example:beeper.com",
+  "senderName": "alice_example",
+  "timestamp": "2026-11-18T15:06:00.060Z",
+  "sortKey": "7147",
+  "type": "REACTION",
+  "isSender": true,
+  "isHidden": true,
+  "isDeleted": false,
+  "linkedMessageID": "8802"
+}

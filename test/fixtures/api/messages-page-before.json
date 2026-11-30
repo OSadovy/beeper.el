@@ -1,0 +1,90 @@
+{
+  "items": [
+    {
+      "id": "9122",
+      "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+      "accountID": "whatsapp.15550000001",
+      "senderID": "@whatsapp_15550000002:beeper.local",
+      "senderName": "Bob Tester",
+      "timestamp": "2026-11-18T16:30:00.010Z",
+      "sortKey": "2219",
+      "type": "TEXT",
+      "text": "Fence planks arrived today",
+      "isSender": false,
+      "isDeleted": false,
+      "mentions": [],
+      "isUnread": false
+    },
+    {
+      "id": "9121",
+      "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+      "accountID": "whatsapp.15550000001",
+      "senderID": "@whatsapp_15550000003:beeper.local",
+      "senderName": "Ophelia Quill",
+      "timestamp": "2026-11-18T16:20:41.700Z",
+      "sortKey": "2218",
+      "text": "Where do we meet on Saturday?",
+      "isSender": false,
+      "isUnread": false
+    },
+    {
+      "id": "9120",
+      "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+      "accountID": "whatsapp.15550000001",
+      "senderID": "@alice-example:beeper.com",
+      "senderName": "Alice Example",
+      "timestamp": "2026-11-18T16:02:18.120Z",
+      "sortKey": "2217",
+      "type": "TEXT",
+      "text": "Morning everyone ☀️",
+      "isSender": true,
+      "isDeleted": false,
+      "mentions": []
+    },
+    {
+      "id": "9119",
+      "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+      "accountID": "whatsapp.15550000001",
+      "senderID": "@whatsapp_15550000003:beeper.local",
+      "senderName": "Ophelia Quill",
+      "timestamp": "2026-11-17T09:00:00.000Z",
+      "sortKey": "2216",
+      "text": "Ophelia Quill added 🌻 Sunny",
+      "isSender": false,
+      "isUnread": false
+    },
+    {
+      "id": "9118",
+      "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+      "accountID": "whatsapp.15550000001",
+      "senderID": "@whatsapp_15550000005:beeper.local",
+      "senderName": "Theo Testwell",
+      "timestamp": "2026-11-16T20:14:55.555Z",
+      "sortKey": "2215",
+      "type": "TEXT",
+      "text": "Hello everyone",
+      "isSender": false,
+      "isDeleted": false,
+      "mentions": [],
+      "isUnread": false
+    },
+    {
+      "id": "9117",
+      "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+      "accountID": "whatsapp.15550000001",
+      "senderID": "@whatsapp_15550000003:beeper.local",
+      "senderName": "Ophelia Quill",
+      "timestamp": "2026-11-16T20:10:10.101Z",
+      "sortKey": "2214",
+      "type": "TEXT",
+      "text": "Made a group for the renovation",
+      "isSender": false,
+      "isDeleted": false,
+      "mentions": [],
+      "isUnread": false
+    }
+  ],
+  "hasMore": false,
+  "oldestCursor": "2214",
+  "newestCursor": "2219"
+}

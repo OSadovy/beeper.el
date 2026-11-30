@@ -1,0 +1,22 @@
+{
+  "id": "9151",
+  "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+  "accountID": "whatsapp.15550000001",
+  "senderID": "@alice-example:beeper.com",
+  "senderName": "Alice Example",
+  "timestamp": "2026-11-18T20:05:05.050Z",
+  "sortKey": "2241",
+  "type": "TEXT",
+  "text": "Saturday, 10:00. I will bring the ladder.",
+  "isSender": true,
+  "sendStatus": {
+    "status": "SUCCESS",
+    "timestamp": "2026-11-18T20:05:05.050Z"
+  },
+  "isDeleted": false,
+  "mentions": [],
+  "seen": {
+    "@whatsapp_15550000003:beeper.local": "2026-11-18T20:06:12.000Z",
+    "@whatsapp_15550000002:beeper.local": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "6105",
+  "chatID": "!VbOlnK8sQ2mX7rT4pW9zLc3Hn:ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge.local-viber.localhost",
+  "accountID": "local-viber_ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge",
+  "senderID": "@Xk2-Ff7QpL0aZr9_mWc4Tn8sYe1Hd5Uj3Gb6Vq0Rt2Pz7Lw4Ns9Ky1Mx:local-viber.localhost",
+  "senderName": "Éva Øberg",
+  "timestamp": "2026-11-18T10:31:47.880Z",
+  "sortKey": "452600000003105",
+  "type": "IMAGE",
+  "isSender": false,
+  "isDeleted": false,
+  "mentions": [],
+  "attachments": [
+    {
+      "id": "localmxc://local-viber/VbImgQ2w4E6r8T0y1U3i5O7p9A2s4D6f8G0h",
+      "type": "img",
+      "mimeType": "",
+      "fileName": "f8a1c3e5-7b9d-4f2a-8c6e-0b1d3f5a7c9e.jpg",
+      "isGif": false,
+      "isSticker": false,
+      "srcURL": "localmxc://local-viber/VbImgQ2w4E6r8T0y1U3i5O7p9A2s4D6f8G0h"
+    }
+  ],
+  "isUnread": false
+}

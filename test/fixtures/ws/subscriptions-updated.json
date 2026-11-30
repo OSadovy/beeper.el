@@ -1,0 +1,9 @@
+{
+  "type": "subscriptions.updated",
+  "chatIDs": [
+    "*"
+  ],
+  "app": {
+    "state": true
+  }
+}

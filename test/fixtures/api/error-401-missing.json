@@ -1,0 +1,4 @@
+{
+  "message": "Unauthorized: Invalid or missing token",
+  "code": "unauthorized"
+}

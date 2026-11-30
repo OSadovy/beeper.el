@@ -1,0 +1,16 @@
+{
+  "id": "9137",
+  "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+  "accountID": "whatsapp.15550000001",
+  "senderID": "@whatsapp_15550000003:beeper.local",
+  "senderName": "Ophelia Quill",
+  "timestamp": "2026-11-18T19:05:30.333Z",
+  "sortKey": "2234",
+  "type": "TEXT",
+  "text": "Lovely result!",
+  "isSender": false,
+  "isDeleted": false,
+  "linkedMessageID": "9135",
+  "mentions": [],
+  "isUnread": false
+}

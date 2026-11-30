@@ -1,0 +1,5 @@
+{
+  "type": "error",
+  "code": "INVALID_COMMAND",
+  "message": "Unsupported command type: ping"
+}

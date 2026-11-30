@@ -1,0 +1,106 @@
+{
+  "id": "!SgBobDm9Hj3Kl7Mn1Pq5:beeper.local",
+  "localChatID": "351",
+  "accountID": "signal.5f0c1a2e-7b3d-4e91-a0c4-0000000a11ce",
+  "network": "Signal",
+  "title": "Bob Tester",
+  "description": "",
+  "imgURL": null,
+  "type": "single",
+  "isReadOnly": false,
+  "participants": {
+    "items": [
+      {
+        "id": "@alice-example:beeper.com",
+        "fullName": "Alice Example",
+        "cannotMessage": false,
+        "isSelf": true,
+        "isAdmin": false,
+        "isPending": false,
+        "isNetworkBot": false
+      },
+      {
+        "id": "@signal_0b0b7e57-0000-4000-8000-00000000b0b0:beeper.local",
+        "phoneNumber": "+15550000002",
+        "fullName": "Bob Tester",
+        "cannotMessage": false,
+        "isSelf": false,
+        "isAdmin": false,
+        "isPending": false,
+        "isNetworkBot": false
+      }
+    ],
+    "hasMore": false,
+    "total": 2
+  },
+  "lastActivity": "2026-11-18T11:00:00.004Z",
+  "unreadCount": 0,
+  "unreadMentionsCount": 0,
+  "lastReadMessageSortKey": "905",
+  "draft": null,
+  "reminder": null,
+  "snooze": null,
+  "isArchived": false,
+  "isMarkedUnread": true,
+  "isMuted": false,
+  "isPinned": false,
+  "isLowPriority": false,
+  "messageExpirySeconds": 604800,
+  "capabilities": {
+    "formatting": {
+      "bold": 2,
+      "inline_code": 2,
+      "italic": 2,
+      "strikethrough": 2,
+      "user_link": 2
+    },
+    "attachments": {
+      "m.file": {
+        "mimeTypes": {
+          "*/*": 2
+        },
+        "caption": 2,
+        "maxCaptionLength": 2000,
+        "maxSize": 104857600,
+        "viewLimitedTypes": []
+      },
+      "m.image": {
+        "mimeTypes": {
+          "image/*": 2
+        },
+        "caption": 2,
+        "maxCaptionLength": 2000,
+        "maxSize": 104857600,
+        "viewLimitedTypes": []
+      }
+    },
+    "maxTextLength": 2000,
+    "reply": 2,
+    "edit": 2,
+    "editMaxCount": 10,
+    "editMaxAge": 86400,
+    "delete": 2,
+    "deleteMaxAge": 86400,
+    "reaction": 2,
+    "reactionCount": 1,
+    "disappearingTimer": {
+      "types": [
+        "afterRead"
+      ],
+      "timers": [
+        30000,
+        300000,
+        3600000,
+        86400000,
+        604800000
+      ]
+    },
+    "readReceipts": true,
+    "typingNotifications": true,
+    "state": {
+      "disappearingTimer": {
+        "level": 2
+      }
+    }
+  }
+}

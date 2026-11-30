@@ -1,0 +1,5 @@
+*.elc
+/.deps/
+*-autoloads.el
+*-pkg.el
+test/*.log

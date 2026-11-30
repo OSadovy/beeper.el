@@ -1,0 +1,164 @@
+{
+  "id": "!VbReqZ8xC1vB4nM7qW0eR:ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge.local-viber.localhost",
+  "localChatID": "402",
+  "accountID": "local-viber_ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge",
+  "network": "Viber",
+  "title": "Unknown Sender",
+  "description": "",
+  "imgURL": null,
+  "type": "single",
+  "isReadOnly": false,
+  "participants": {
+    "items": [
+      {
+        "id": "@alice-example:beeper.com",
+        "fullName": "Alice",
+        "cannotMessage": false,
+        "isSelf": true,
+        "isAdmin": false,
+        "isPending": false,
+        "isNetworkBot": false
+      },
+      {
+        "id": "@Rq5Sender0Unkn0wn7Xz2Cv9Bn4Mq1Wf8Gh3Jk6Lp0Za5Sd2Fg7Hj4:local-viber.localhost",
+        "fullName": "Unknown Sender",
+        "cannotMessage": false,
+        "isSelf": false,
+        "isAdmin": false,
+        "isPending": false,
+        "isNetworkBot": false
+      }
+    ],
+    "hasMore": false,
+    "total": 2
+  },
+  "lastActivity": "2026-11-18T18:20:00.250Z",
+  "unreadCount": 1,
+  "unreadMentionsCount": 0,
+  "lastReadMessageSortKey": "452600000000002",
+  "draft": null,
+  "reminder": null,
+  "snooze": null,
+  "isArchived": false,
+  "isMarkedUnread": false,
+  "isMuted": false,
+  "isPinned": false,
+  "isLowPriority": false,
+  "messageExpirySeconds": null,
+  "capabilities": {
+    "formatting": {
+      "bold": 2,
+      "code_block": 2,
+      "inline_code": 2,
+      "italic": 2,
+      "ordered_list": 1,
+      "strikethrough": 2,
+      "underline": 2,
+      "unordered_list": 1,
+      "user_link": 2
+    },
+    "attachments": {
+      "fi.mau.gif": {
+        "mimeTypes": {
+          "image/gif": 2,
+          "video/mp4": 1
+        },
+        "caption": 2,
+        "maxCaptionLength": 30000,
+        "maxSize": 2147483648
+      },
+      "m.audio": {
+        "mimeTypes": {
+          "audio/*": 1
+        },
+        "maxSize": 2147483648
+      },
+      "m.file": {
+        "mimeTypes": {
+          "*/*": 2
+        },
+        "maxSize": 2147483648
+      },
+      "m.image": {
+        "mimeTypes": {
+          "image/bmp": 1,
+          "image/gif": 2,
+          "image/heic": -2,
+          "image/heif": -2,
+          "image/jpeg": 2,
+          "image/png": 2,
+          "image/tiff": 1,
+          "image/webp": 1
+        },
+        "caption": 2,
+        "maxCaptionLength": 30000,
+        "maxSize": 2147483648
+      },
+      "m.sticker": {
+        "mimeTypes": {
+          "image/gif": 1,
+          "image/jpeg": 1,
+          "image/png": 1,
+          "image/svg+xml": 1,
+          "image/webp": 1
+        },
+        "maxSize": 2147483648
+      },
+      "m.video": {
+        "mimeTypes": {
+          "video/mp4": 1,
+          "video/quicktime": 1,
+          "video/webm": 1
+        },
+        "caption": 2,
+        "maxCaptionLength": 30000,
+        "maxSize": 2147483648
+      },
+      "org.matrix.msc3245.voice": {
+        "mimeTypes": {
+          "audio/mp4": 1,
+          "audio/ogg": 1,
+          "audio/ogg; codecs=opus": 1,
+          "audio/webm": 1
+        },
+        "maxSize": 2147483648
+      }
+    },
+    "locationMessage": 2,
+    "reply": 1,
+    "edit": 2,
+    "delete": 2,
+    "reaction": 2,
+    "reactionCount": 1,
+    "allowedReactions": [
+      "👍",
+      "❤️",
+      "😂",
+      "😮",
+      "😢",
+      "😡"
+    ],
+    "disappearingTimer": {
+      "types": [
+        "afterReadByRecipient"
+      ],
+      "timers": [
+        10000,
+        60000,
+        3600000,
+        86400000
+      ]
+    },
+    "deleteChat": true,
+    "state": {
+      "disappearingTimer": {
+        "level": 2
+      }
+    },
+    "messageRequest": {
+      "acceptWithMessage": 1,
+      "acceptWithButton": 2
+    }
+  },
+  "isMessageRequest": true
+}

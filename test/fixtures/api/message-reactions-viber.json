@@ -1,0 +1,22 @@
+{
+  "id": "6111",
+  "chatID": "!VbOlnK8sQ2mX7rT4pW9zLc3Hn:ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge.local-viber.localhost",
+  "accountID": "local-viber_ba_Tq3nXr8LmZ0pWv5KsYd2HcJf9Ge",
+  "senderID": "@alice-example:beeper.com",
+  "senderName": "Alice",
+  "timestamp": "2026-11-18T12:10:00.000Z",
+  "sortKey": "452600000003111",
+  "type": "TEXT",
+  "text": "I will take the first bus",
+  "isSender": true,
+  "isDeleted": false,
+  "mentions": [],
+  "reactions": [
+    {
+      "id": "@Xk2-Ff7QpL0aZr9_mWc4Tn8sYe1Hd5Uj3Gb6Vq0Rt2Pz7Lw4Ns9Ky1Mx:local-viber.localhost",
+      "participantID": "@Xk2-Ff7QpL0aZr9_mWc4Tn8sYe1Hd5Uj3Gb6Vq0Rt2Pz7Lw4Ns9Ky1Mx:local-viber.localhost",
+      "emoji": true,
+      "reactionKey": "❤️"
+    }
+  ]
+}

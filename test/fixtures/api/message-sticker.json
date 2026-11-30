@@ -1,0 +1,30 @@
+{
+  "id": "9136",
+  "chatID": "!WaFamGrpA1b2C3d4E5f6:beeper.local",
+  "accountID": "whatsapp.15550000001",
+  "senderID": "@whatsapp_15550000004:beeper.local",
+  "senderName": "🌻 Sunny",
+  "timestamp": "2026-11-18T19:01:02.020Z",
+  "sortKey": "2233",
+  "type": "STICKER",
+  "isSender": false,
+  "isDeleted": false,
+  "mentions": [],
+  "attachments": [
+    {
+      "id": "mxc://example.invalid/StkSunflowerWave4Rt7Yu0",
+      "type": "img",
+      "mimeType": "image/webp",
+      "fileName": "sticker.webp",
+      "fileSize": 18234,
+      "isGif": false,
+      "isSticker": true,
+      "size": {
+        "width": 160,
+        "height": 160
+      },
+      "srcURL": "mxc://example.invalid/StkSunflowerWave4Rt7Yu0"
+    }
+  ],
+  "isUnread": false
+}

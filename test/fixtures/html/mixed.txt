@@ -1,0 +1,8 @@
+Hello team, notes from today:
+> Ship it on the plan page.
+• first item
+• second, see https://example.org/a
+make test
+echo "done"
+Thanks :tada:
+Bye

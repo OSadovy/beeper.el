@@ -1,0 +1,15 @@
+{
+  "id": "8807",
+  "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+  "accountID": "discordgo.1100000000000000001",
+  "senderID": "@discordgo_1100000000000000011:beeper.local",
+  "senderName": "Spoke Counter",
+  "timestamp": "2026-11-18T15:10:00.001Z",
+  "sortKey": "7148",
+  "type": "NOTICE",
+  "text": "Daily tally: 3 wheels trued, 1 chain replaced",
+  "isSender": false,
+  "isDeleted": false,
+  "mentions": [],
+  "isUnread": true
+}

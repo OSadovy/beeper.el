@@ -1,0 +1,28 @@
+{
+  "id": "8797",
+  "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+  "accountID": "discordgo.1100000000000000001",
+  "senderID": "@discordgo_1100000000000000010:beeper.local",
+  "senderName": "Mikko 🚲",
+  "timestamp": "2026-11-18T14:25:16.002Z",
+  "sortKey": "7138",
+  "type": "AUDIO",
+  "isSender": false,
+  "isDeleted": false,
+  "mentions": [],
+  "attachments": [
+    {
+      "id": "mxc://example.invalid/AudClickingBb1Nn3Mm5Qq7",
+      "type": "audio",
+      "mimeType": "audio/mpeg",
+      "fileName": "clicking-noise.mp3",
+      "fileSize": 1048576,
+      "isGif": false,
+      "isSticker": false,
+      "isVoiceNote": false,
+      "duration": 31.2,
+      "srcURL": "mxc://example.invalid/AudClickingBb1Nn3Mm5Qq7"
+    }
+  ],
+  "isUnread": false
+}

@@ -1,0 +1,18 @@
+{
+  "id": "8810",
+  "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+  "accountID": "discordgo.1100000000000000001",
+  "senderID": "@discordgo_1100000000000000010:beeper.local",
+  "senderName": "Mikko 🚲",
+  "timestamp": "2026-11-18T15:20:20.020Z",
+  "sortKey": "7150",
+  "type": "TEXT",
+  "text": "<a href=\"https://matrix.to/#/@alice-example:beeper.com\" rel=\"noopener noreferrer\" target=\"_blank\">alice_example</a> and <a href=\"https://matrix.to/#/@discordgo_1100000000000000021:beeper.local\" rel=\"noopener noreferrer\" target=\"_blank\">Wheel Wizard 01</a> are on wheel duty",
+  "isSender": false,
+  "isDeleted": false,
+  "mentions": [
+    "@alice-example:beeper.com",
+    "@discordgo_1100000000000000021:beeper.local"
+  ],
+  "isUnread": true
+}

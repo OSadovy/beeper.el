@@ -1,0 +1,17 @@
+{
+  "id": "8804",
+  "chatID": "!DsBikeRpr4Kq8Wn2Xc6V:beeper.local",
+  "accountID": "discordgo.1100000000000000001",
+  "senderID": "@alice-example:beeper.com",
+  "senderName": "alice_example",
+  "timestamp": "2026-11-18T15:01:12.012Z",
+  "sortKey": "7145",
+  "type": "TEXT",
+  "text": "Bring a 15&nbsp;mm spanner, not 14 (edited)",
+  "editedTimestamp": "2026-11-18T15:04:00.400Z",
+  "isSender": true,
+  "isDeleted": false,
+  "mentions": [],
+  "success": true,
+  "messageID": "8804"
+}

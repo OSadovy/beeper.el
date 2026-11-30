@@ -1,0 +1,21 @@
+# Differences between the fake server and the real one in the harness
+# that make harness-diff accepts (scripts/harness/diff.mjs).
+#
+# One per line: PATTERN [fake=VALUE] [real=VALUE] -- REASON.  PATTERN
+# matches the key diff.mjs prints ("<view> <path>"), `*' standing for
+# any run of characters; a VALUE is JSON as printed, `absent', or a
+# pattern.  Keep each one narrow, and say why beeper.el cannot notice it
+# or why the fake keeps its way.
+
+# The harness, not the server.
+*.seen.* real="<now>" -- your own message reads the chat up to it, and the server stamps that read with the time it processed the sync: the harness's start, where the fake has the message's time
+*.draft.text fake="<p>*</p>" real=* -- the harness writes drafts through PATCH, which makes HTML of Markdown without <p>; the world's draft is one typed in Desktop
+
+# The server's own, kept in the fake on purpose.
+history * .body[*].sendStatus.* fake=* real=absent -- your hidden message deleted for everyone loses its send status once the server applies the redaction; the world keeps it, and beeper.el never shows a hidden message's status
+*.messageExpirySeconds fake=86400 real=null -- 4.3.352 keeps the room's disappearing timer but serves messageExpirySeconds from a field nothing sets; the fake keeps the documented field so that beeper.el's display of it stays tested
+history * .body[*].attachments[*].isGif fake=false real=absent -- set only for images and videos by the current mapper; the world's attachments have the older shape with every flag, which beeper.el reads as false either way
+history * .body[*].attachments[*].isSticker fake=false real=absent -- set only for images and videos by the current mapper, like isGif; absent reads as false in beeper.el
+history * .body[*].attachments[*].isVoiceNote fake=absent real=false -- the current mapper says false for a video; absent reads as false in beeper.el
+messages * .body.items[*].attachments[*].isGif fake=false real=absent -- the newest page's view of the history's isGif difference
+messages * .body.items[*].attachments[*].isSticker fake=false real=absent -- the newest page's view of the history's isSticker difference
