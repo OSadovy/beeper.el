@@ -142,14 +142,15 @@ rendering each have one, as rendering parses."
                   "\\(<[^>]*?\\_<data-mx-\\(?:spoiler\\|emoticon\\)\\)\\([ \t\n/>]\\)"
                   "\\1=\"\"\\2" html t)))
     ;; libxml drops whitespace-only text after an `img', which would
-    ;; join custom emoji to what follows; an entity survives.
+    ;; join custom emoji to what follows; in a span it survives.
+    ;; libxml2 2.15 drops a bare entity there too.
     (when (string-search "<img" html)
       (setq html (replace-regexp-in-string
                   "\\(<img\\_>[^>]*>\\)\\([ \t\n\r\f]+\\)<"
                   (lambda (m)
                     (concat (match-string 1 m)
                             (if (string-search "\n" (match-string 2 m))
-                                "&#10;" "&#32;")
+                                "<span>&#10;</span>" "<span>&#32;</span>")
                             "<"))
                   html t t)))
     ;; The wrapper stops libxml from putting leading text into an
