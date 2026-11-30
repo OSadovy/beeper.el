@@ -174,6 +174,7 @@
 
 (ert-deftest beeper-accounts-test-qr-image ()
   "A graphical frame shows the QR code as an SVG image."
+  (skip-unless (image-type-available-p 'svg))
   (with-temp-buffer
     (cl-letf (((symbol-function 'display-images-p) (lambda (&rest _) t))
               ((symbol-function 'image-type-available-p) (lambda (type) (eq type 'svg))))

@@ -145,6 +145,7 @@ Those waiting hear of no file, and the next fetch asks again."
       (should (equal (car got) (cons 2 png))))))
 
 (ert-deftest beeper-image-test-fetch-data ()
+  (skip-unless (image-type-available-p 'png))
   (beeper-image-test--with
     (let ((got nil))
       (beeper-image-fetch
@@ -265,6 +266,7 @@ Those waiting hear of no file, and the next fetch asks again."
 (ert-deftest beeper-image-test-inline-and-callback ()
   "Nothing the first time: the picture is fetched for the next.
 The caller is told when the picture is here, and only then."
+  (skip-unless (image-type-available-p 'png))
   (beeper-image-test--with
     (let ((told 0))
       (should-not (beeper-image-inline "mxc://x/e" (lambda () (cl-incf told))))
@@ -286,6 +288,7 @@ The caller is told when the picture is here, and only then."
 (ert-deftest beeper-image-test-without-svg ()
   ;; Without SVG an avatar is the square picture, a blank until it is
   ;; here, and a picture's placeholder is a blank too.
+  (skip-unless (image-type-available-p 'png))
   (cl-letf* ((available (symbol-function 'image-type-available-p))
              ((symbol-function 'image-type-available-p)
               (lambda (type) (and (not (eq type 'svg))

@@ -288,6 +288,7 @@ at the start."
 (ert-deftest beeper-msg-test-custom-emoji ()
   ;; A custom emoji is text until its picture is here; the message is
   ;; then drawn again and shows the picture over the text.
+  (skip-unless (image-type-available-p 'png))
   (beeper-msg-test--with-image-cache
     (let* ((png (make-temp-file "beeper-emoji" nil ".png"
                                 (base64-decode-string
