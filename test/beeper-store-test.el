@@ -32,7 +32,8 @@ FIELDS, JSON fields, go over the ones given here."
 
 (defmacro beeper-store-test--with-store (&rest body)
   "Run BODY with an empty store, cleaning up afterwards.
-Chats are not fetched unless BODY stubs `beeper-api-get-chat' itself."
+Chats and messages are not fetched unless BODY stubs
+`beeper-api-get-chat' or `beeper-api-get-message' itself."
   (declare (indent 0))
   `(let ((beeper-chat-updated-functions nil)
          (beeper-message-received-functions nil)
@@ -40,7 +41,8 @@ Chats are not fetched unless BODY stubs `beeper-api-get-chat' itself."
          (beeper-connection-state-functions nil))
      (beeper-store-disconnect)
      (unwind-protect
-         (cl-letf (((symbol-function 'beeper-api-get-chat) #'ignore))
+         (cl-letf (((symbol-function 'beeper-api-get-chat) #'ignore)
+                   ((symbol-function 'beeper-api-get-message) #'ignore))
            ,@body)
        (beeper-store-disconnect))))
 
@@ -177,6 +179,94 @@ Removing it would drop the fetch; its answer settles whether it is gone."
 (defun beeper-store-test--preview-id (chat-id)
   "Return the ID of CHAT-ID's preview."
   (beeper-msg-id (beeper-chat-preview (beeper-store-chat chat-id))))
+
+(ert-deftest beeper-store-test-bare-preview-filled ()
+  "A listed preview with no text is fetched in full, a reaction with its
+message.  Once: listed again, the full copy stays.  An answer for a
+preview no longer shown is dropped."
+  (beeper-store-test--with-store
+    (beeper-store-test--with-requests ((pending beeper-api-get-message))
+      (cl-flet ((bare (id) (beeper-store-test--chat
+                            "c" `((preview . ((id . ,id) (sortKey . "6"))))))
+                (answer (msg)
+                  (beeper-store-test--answer (pop pending) :then msg)))
+        (setq beeper-connection-state 'ready)
+        (beeper-store-put-chat (bare "r"))
+        (should (equal (mapcar #'cadr pending) '("r")))
+        (answer (beeper-store-test--msg "r" "6" nil '(type . "REACTION")
+                                        '(isHidden . t) '(linkedMessageID . "m")))
+        (should (equal (mapcar #'cadr pending) '("m")))
+        (answer (beeper-store-test--msg "m" "5" nil '(text . "hi")
+                                        '(reactions ((participantID . "@other:x")
+                                                     (reactionKey . "👍")
+                                                     (emoji . t)))))
+        (let ((preview (beeper-chat-preview (beeper-store-chat "c"))))
+          (should (equal (beeper-msg-type preview) "REACTION"))
+          (should (equal (beeper-msg-id (beeper-msg-linked preview)) "m")))
+        (beeper-store-put-chat (bare "r"))
+        (should (beeper-msg-linked (beeper-chat-preview (beeper-store-chat "c"))))
+        (should-not pending)
+        ;; After a resync it is fetched again, as it may have changed;
+        ;; the full copy shows meanwhile.
+        (clrhash beeper-store--preview-fills)
+        (beeper-store-put-chat (bare "r"))
+        (should (beeper-msg-linked (beeper-chat-preview (beeper-store-chat "c"))))
+        (should (equal (mapcar #'cadr pending) '("r")))
+        (setq pending nil)
+        ;; A newer message came before the answer.
+        (beeper-store-put-chat (bare "p"))
+        (beeper-store--handle-messages
+         "c" (list (beeper-store-test--msg "t" "7" nil '(text . "new"))))
+        (answer (beeper-store-test--msg "p" "6" nil '(type . "IMAGE")))
+        (should (equal (beeper-store-test--preview-id "c") "t"))))))
+
+(ert-deftest beeper-store-test-reaction-preview-follows-its-message ()
+  "A reaction preview follows the message it is to.
+An edit to that message shows, and so does its deletion; a reaction
+taken back, which arrives as a deletion of the message's event ID,
+gives way to the newest message shown."
+  (beeper-store-test--with-store
+    (beeper-store-test--with-requests ((targets beeper-api-get-message)
+                                       (pages beeper-api-list-messages))
+      (cl-flet ((target (&rest fields)
+                  (apply #'beeper-store-test--msg "m" "5" nil fields)))
+        (setq beeper-connection-state 'ready)
+        (beeper-store-put-chat (beeper-store-test--chat "c"))
+        (let ((r (beeper-store-test--msg "r" "6" nil '(type . "REACTION")
+                                         '(isHidden . t) '(senderID . "me")
+                                         '(linkedMessageID . "m"))))
+          (setf (beeper-msg-linked r) (target '(text . "hi")))
+          (beeper-store--set-preview "c" r))
+        (setq targets nil)
+        (let ((mine '(reactions ((participantID . "me") (reactionKey . "👍")
+                                 (emoji . t)))))
+          (beeper-store--handle-messages "c" (list (target '(text . "hello") mine))))
+        (should (equal (beeper-msg-text (beeper-msg-linked
+                                         (beeper-chat-preview (beeper-store-chat "c"))))
+                       "hello"))
+        ;; A change the preview does not show stores nothing.
+        (let ((chat (beeper-store-chat "c")))
+          (beeper-store--handle-messages
+           "c" (list (target '(text . "hello") '(seen (u2 . "2026-01-01T00:00:00Z"))
+                             '(reactions ((participantID . "me") (reactionKey . "👍")
+                                          (emoji . t))))))
+          (should (eq (beeper-store-chat "c") chat)))
+        (beeper-store--handle-event
+         beeper-store--generation
+         '(:type "message.deleted" :chat-id "c" :ids ("m")))
+        (should (beeper-msg-deleted-p (beeper-msg-linked
+                                       (beeper-chat-preview (beeper-store-chat "c")))))
+        (should-not targets)
+        (beeper-store--handle-event
+         beeper-store--generation
+         '(:type "message.deleted" :chat-id "c" :ids ("$event-of-m")))
+        (should (equal (mapcar #'cadr targets) '("m")))
+        (beeper-store-test--answer (pop targets) :then (target '(text . "hello")))
+        (should (beeper-msg-deleted-p (beeper-chat-preview (beeper-store-chat "c"))))
+        (beeper-store-test--answer
+         (pop pages) :then
+         (list :items (list (beeper-store-test--msg "q" "4" nil '(text . "older")))))
+        (should (equal (beeper-store-test--preview-id "c") "q"))))))
 
 (ert-deftest beeper-store-test-edited-preview ()
   "An edit to the preview's message shows in it; one to another does not."

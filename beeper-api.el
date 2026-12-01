@@ -125,15 +125,16 @@ to the list of participant IDs who chose it."
   "A message.  TIME and EDITED-TIME are float seconds since the epoch.
 TEXT is HTML.  TYPE is the API's type string, or nil when the server
 hides it.  SORT-KEY is the API's string; SORT-NUM its numeric value
-for ordering.  REPLY-TO-ID is the ID of the message replied to.
-OUTGOING is non-nil only on a message the user sent that the server
+for ordering.  REPLY-TO-ID is the ID of the message replied or reacted
+to.  OUTGOING is non-nil only on a message the user sent that the server
 has not shown yet, made here to stand for it: a plist of what was
 sent, with `:text', the Markdown, `:file' and `:reply-to'.  Its ID is
-the send's pendingMessageID."
+the send's pendingMessageID.  LINKED is the message a reaction is to,
+fetched for a chat's preview."
   id chat-id account-id sender-id sender-name time sort-key sort-num
   type text full-title edited-time sender-p send-status hidden-p deleted-p
   attachments unread-p reply-to-id mentions links reactions seen poll raw
-  outgoing)
+  outgoing linked)
 
 (cl-defstruct (beeper-chat (:constructor beeper-chat--make) (:copier nil))
   "A chat.  LAST-ACTIVITY is float seconds since the epoch.

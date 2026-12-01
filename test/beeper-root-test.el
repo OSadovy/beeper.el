@@ -337,6 +337,23 @@ Both are put back afterwards."
   "Return non-nil if FACE, a face or list of faces, includes WANTED."
   (if (listp face) (member wanted face) (eq face wanted)))
 
+
+(ert-deftest beeper-root-test-reaction-preview ()
+  "A reaction's preview is a sentence, with no name put before it."
+  (beeper-root-test--with
+    (beeper-root-test--put "s")
+    (let ((msg (beeper-api-msg '((id . "r") (chatID . "s") (type . "REACTION")
+                                 (senderID . "me") (isSender . t) (isHidden . t)
+                                 (linkedMessageID . "m") (sortKey . "2")))))
+      (setf (beeper-msg-linked msg)
+            (beeper-api-msg '((id . "m") (chatID . "s") (text . "hi")
+                              (reactions ((participantID . "me")
+                                          (reactionKey . "👍") (emoji . t))))))
+      (beeper-store--set-preview "s" msg))
+    (beeper-root--flush)
+    (should (equal (beeper-root-preview-parts (beeper-store-chat "s"))
+                   '(:sender "You" :text "liked \"hi\"" :sentence t)))
+    (should (string-suffix-p " You liked \"hi\"" (beeper-root-test--line "s")))))
 (ert-deftest beeper-root-test-network-color ()
   "Without images the network field is the account's name in its color."
   (beeper-root-test--with

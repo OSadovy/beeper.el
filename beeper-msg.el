@@ -456,23 +456,46 @@ text, which is shown already, is left out."
      " ")))
 
 (defun beeper-msg--attachment-summary (attachment)
-  "Return a short bracketed description of ATTACHMENT.
+  "Return a short description of ATTACHMENT, as \"Photo\".
 These are the chat list's words: an image is a photo, and a GIF or
 an audio file is not told apart.  The chat itself describes an
 attachment with `beeper-msg--attachment-label'."
-  (cond ((beeper-attachment-sticker-p attachment) "[Sticker]")
-        ((beeper-attachment-voice-note-p attachment) "[Voice message]")
-        ((equal (beeper-attachment-type attachment) "img") "[Photo]")
-        ((equal (beeper-attachment-type attachment) "video") "[Video]")
-        (t (format "[File: %s]" (or (beeper-attachment-file-name attachment)
-                                    "unnamed")))))
+  (cond ((beeper-attachment-sticker-p attachment) "Sticker")
+        ((beeper-attachment-voice-note-p attachment) "Voice message")
+        ((equal (beeper-attachment-type attachment) "img") "Photo")
+        ((equal (beeper-attachment-type attachment) "video") "Video")
+        (t (format "File: %s" (or (beeper-attachment-file-name attachment)
+                                  "unnamed")))))
+
+(defun beeper-msg-summary-parts (msg)
+  "Return the chat list's words for MSG as (LABEL . TEXT), or nil.
+TEXT is MSG's text on one line, or a poll's question.  LABEL, for a
+message with no text, describes its attachment, as \"Photo\", or says
+it is a poll.  Either may be nil.  A deleted MSG, whose text the server
+keeps, is \"Message deleted\", as in the chat."
+  (let ((text (beeper-msg--one-line msg))
+        (attachment (car (beeper-msg-attachments msg)))
+        (poll (beeper-msg-poll msg)))
+    (cond ((beeper-msg-deleted-p msg) (cons nil "Message deleted"))
+          (text (cons nil text))
+          (attachment (cons (beeper-msg--attachment-summary attachment) nil))
+          (poll (cons "Poll"
+                      (let ((question (beeper-poll-question poll)))
+                        (and question (not (string-empty-p question))
+                             (beeper-html-one-line question))))))))
 
 (defun beeper-msg-summary (msg)
-  "Return MSG's text as one line, or a description of its attachment.
-This is what the chat list shows of a chat's last message; the
-description is bracketed, as \"[Photo]\".  A deleted MSG, whose text
-the server keeps, is \"Message deleted\", as in the chat.  Return nil
-when MSG has neither text nor attachment."
+  "Return MSG's text as one line, or a description of it, or nil.
+This is what the chat list shows of a chat's last message; a
+description is bracketed, as \"[Photo]\" or \"[Poll] Lunch?\".  See
+`beeper-msg-summary-parts'."
+  (when-let* ((parts (beeper-msg-summary-parts msg)))
+    (if (car parts)
+        (concat "[" (car parts) "]" (and (cdr parts) (concat " " (cdr parts))))
+      (cdr parts))))
+
+(defun beeper-msg--one-line (msg)
+  "Return MSG's text as one line, or nil if it has none."
   (let* ((html (beeper-msg-text msg))
          (text (and html (not (string-empty-p html))
                     ;; Plain text skips the HTML parser, which doubled the
@@ -480,11 +503,61 @@ when MSG has neither text nor attachment."
                     (if (string-match-p "[<&]" html)
                         (beeper-html-preview html)
                       (beeper-html-one-line html)))))
-    (cond ((beeper-msg-deleted-p msg) "Message deleted")
-          ((and text (not (string-empty-p text))) text)
-          (t (let ((attachment (car (beeper-msg-attachments msg))))
-               (and attachment
-                    (beeper-msg--attachment-summary attachment)))))))
+    (and text (not (string-empty-p text)) text)))
+
+(defconst beeper-msg--reaction-verbs
+  '(("❤" . "loved") ("♥" . "loved") ("👍" . "liked") ("👎" . "disliked")
+    ("😂" . "laughed at") ("😹" . "laughed at") ("❓" . "questioned")
+    ("🤔" . "questioned") ("❗" . "emphasized") ("‼" . "emphasized"))
+  "Beeper Desktop's verbs for a reaction with these emoji.
+They are looked up without variation selector or skin tone.")
+
+(defun beeper-msg-reaction-summary (msg sender &optional chat)
+  "Return reaction MSG in CHAT as the chat list words it, as Desktop does.
+SENDER names who reacted; nil leaves them out.  The emoji and what was
+reacted to come from MSG's linked message.  When the sender has more
+than one reaction on it, which this one is cannot be told."
+  (let* ((linked (beeper-msg-linked msg))
+         (theirs (and linked (beeper-store-reactions-by msg linked chat)))
+         (reaction (and (null (cdr theirs)) (car theirs)))
+         (key (and reaction
+                   (replace-regexp-in-string
+                    "[\uFE0F\U0001F3FB-\U0001F3FF[:space:]]" ""
+                    (or (beeper-reaction-key reaction) ""))))
+         (verb (cond ((or (null reaction)
+                          (and (not (beeper-reaction-emoji-p reaction))
+                               (beeper-reaction-img-url reaction)))
+                      "reacted to")
+                     ((cdr (assoc key beeper-msg--reaction-verbs)))
+                     (t (format "reacted %s to"
+                                (beeper-msg--reaction-key reaction)))))
+         (att (and linked (car (beeper-msg-attachments linked))))
+         (text (and linked (beeper-msg--one-line linked))))
+    (string-join
+     (delq nil
+           (list sender verb
+                 (cond ((or (null linked) (beeper-msg-deleted-p linked))
+                        ;; The server keeps a deleted message's text.
+                        "a message")
+                       (text (format "\"%s\"" text))
+                       (att (beeper-msg--reaction-attachment
+                             att (beeper-msg-sender-p linked)))
+                       (t "a message"))))
+     " ")))
+
+(defun beeper-msg--reaction-attachment (attachment yours)
+  "Return how a reaction preview names ATTACHMENT; YOURS if you sent it."
+  (let ((noun (cond ((beeper-attachment-sticker-p attachment) "sticker")
+                    ((beeper-attachment-voice-note-p attachment) "voice note")
+                    (t (pcase (beeper-attachment-type attachment)
+                         ("img" "photo")
+                         ("audio" "audio file")
+                         ((or "unknown" 'nil) "file")
+                         (type type))))))
+    (concat (cond (yours "your ")
+                  ((string-match-p "\\`[aeiou]" noun) "an ")
+                  (t "a "))
+            noun)))
 
 (defun beeper-msg--transcript (att)
   "Return the transcript text of attachment ATT, or nil."
@@ -1378,20 +1451,6 @@ On most networks writing into a request accepts it."
   (unless (beeper-store-ready-p)
     (user-error "Not connected; not sent")))
 
-(defun beeper-msg--self-ids (chat)
-  "Return the user's own IDs: account users and CHAT's own participants."
-  (delete-dups
-   (delq nil
-         (append (mapcar (lambda (account)
-                           (let ((user (beeper-account-user account)))
-                             (and user (beeper-user-id user))))
-                         (beeper-store-accounts))
-                 (and chat
-                      (mapcar (lambda (user)
-                                (and (beeper-user-self-p user)
-                                     (beeper-user-id user)))
-                              (beeper-chat-participants chat)))))))
-
 (defun beeper-msg--name-in (chat user-id)
   "Return the display name of USER-ID among CHAT's participants."
   (or (and chat
@@ -1559,7 +1618,7 @@ allows one reaction per person, a new one replaces the old."
   (interactive)
   (let* ((msgs (beeper-msg--targets msgs))
          (chat (beeper-msg--chat (car msgs)))
-         (self-ids (beeper-msg--self-ids chat))
+         (self-ids (beeper-store-self-ids chat))
          (limit (alist-get 'reactionCount
                            (and chat (beeper-chat-capabilities chat)))))
     (beeper-msg--refuse-outgoing msgs)
@@ -1831,7 +1890,7 @@ not sent" (length rest) (length msgs))
 (defun beeper-msg--poll-ctx (chat)
   "Return a context for describing a poll in CHAT."
   (list :sender-name (lambda (id) (beeper-msg--name-in chat id))
-        :self-ids (beeper-msg--self-ids chat)))
+        :self-ids (beeper-store-self-ids chat)))
 
 (defun beeper-msg--poll-at (msgs)
   "Return the poll message among MSGS, by default the one at point."
@@ -1938,7 +1997,7 @@ beeper.el server patch."
     (unless (beeper-store-ready-p)
       (user-error "Not connected; not voted"))
     (let* ((labels (beeper-msg--poll-labels poll))
-           (self-ids (beeper-msg--self-ids chat))
+           (self-ids (beeper-store-self-ids chat))
            (mine (cl-loop for (id . voters) in (beeper-poll-responses poll)
                           when (and (rassoc id labels)
                                     (cl-intersection voters self-ids
@@ -1967,7 +2026,7 @@ beeper.el server patch."
 ORIGIN is the printing context of the buffer MSG was taken from, or
 nil; it tells who read MSG, see `beeper-msg-insert'."
   (let* ((chat (beeper-msg--chat msg))
-         (self-ids (beeper-msg--self-ids chat))
+         (self-ids (beeper-store-self-ids chat))
          (ctx (list :sender-name (lambda (id) (beeper-msg--name-in chat id))
                     :self-ids self-ids
                     :read-p (plist-get origin :read-p)

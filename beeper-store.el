@@ -158,6 +158,10 @@ only while its fetch is the one here: see `beeper-store-refresh-chat'.")
 That is t while it runs, `again' if another is due, or, after an
 answer with no message, the member IDs it was asked with.  See
 `beeper-store--fetch-merged-preview'.")
+(defvar beeper-store--preview-fills (make-hash-table :test #'equal)
+  "Chat ID to the ID of the preview last fetched for.
+Cleared on resync, as that message may have changed since.  See
+`beeper-store--fill-preview'.")
 (defvar beeper-store--connected-at nil
   "When the current connection was started, as float seconds, or nil.")
 (defvar beeper-store--held (make-hash-table :test #'equal)
@@ -638,6 +642,30 @@ need not be stored: one that says it is a member is not listed either."
   (not (or (beeper-chat-merged-into chat)
            (gethash (beeper-chat-id chat) beeper-store--merged-of))))
 
+(defun beeper-store-self-ids (chat)
+  "Return the user's own IDs: account users and CHAT's own participants."
+  (delete-dups
+   (delq nil
+         (append (mapcar (lambda (account)
+                           (let ((user (beeper-account-user account)))
+                             (and user (beeper-user-id user))))
+                         beeper-store--accounts)
+                 (and chat
+                      (mapcar (lambda (user)
+                                (and (beeper-user-self-p user)
+                                     (beeper-user-id user)))
+                              (beeper-chat-participants chat)))))))
+
+(defun beeper-store-reactions-by (reaction target chat)
+  "Return the reactions on TARGET by the sender of REACTION, in CHAT.
+The user's own may be under any of their IDs, see
+`beeper-store-self-ids'."
+  (let ((ids (cons (beeper-msg-sender-id reaction)
+                   (and (beeper-msg-sender-p reaction)
+                        (beeper-store-self-ids chat)))))
+    (cl-remove-if-not (lambda (r) (member (beeper-reaction-participant-id r) ids))
+                      (beeper-msg-reactions target))))
+
 (defun beeper-store-self-p (user-id)
   "Return non-nil if USER-ID is one of the user's own accounts.
 The server always lists the Beeper (Matrix) account, whose user ID
@@ -868,7 +896,9 @@ What the server already shows is no longer expected."
   "Store CHAT, replacing any older copy, and run the change hook.
 The single-chat routes return no preview, so a CHAT without one keeps
 the preview of the copy it replaces, unless that is the message of a
-member CHAT no longer lists.  A merged CHAT left with no preview
+member CHAT no longer lists; so does one whose preview is a bare copy
+of it.  What a preview lacks to be shown is fetched, see
+`beeper-store--fill-preview'.  A merged CHAT left with no preview
 fetches its newest message for one, see
 `beeper-store--fetch-merged-preview'.  A change to a member chat refetches its
 merged chat; a merged chat fetches its members not in the store, see
@@ -879,8 +909,13 @@ because the store gave it, so the mark is still waited for."
   (unless own
     (setq chat (beeper-store--as-expected chat)))
   (let* ((id (beeper-chat-id chat))
-         (old (gethash id beeper-store--chats)))
-    (when (and old (not (beeper-chat-preview chat)) (beeper-chat-preview old)
+         (old (gethash id beeper-store--chats))
+         (listed (beeper-chat-preview chat)))
+    (when (and old (beeper-chat-preview old)
+               (or (not listed)
+                   (and (not own) (beeper-store--bare-p listed)
+                        (equal (beeper-msg-id listed)
+                               (beeper-msg-id (beeper-chat-preview old)))))
                (not (and (beeper-store-members-changed-p old chat)
                          (let ((holder (beeper-store--preview-holder old)))
                            (and holder
@@ -900,6 +935,7 @@ because the store gave it, so the mark is still waited for."
       (puthash id t beeper-store--load-seen))
     (when (beeper-chat-preview chat)
       (beeper-store--note-sort id (beeper-chat-preview chat)))
+    (beeper-store--fill-preview id (and (not own) listed))
     (unless (and old
                  (equal (beeper-chat-raw old) (beeper-chat-raw chat))
                  (eq (beeper-chat-preview old) (beeper-chat-preview chat))
@@ -949,6 +985,7 @@ A fetch of CHAT-ID running is dropped: its answer may be older."
     (beeper-store--refresh-merged-soon chat-id)
     (remhash chat-id beeper-store--chats)
     (remhash chat-id beeper-store--newest-sort)
+    (remhash chat-id beeper-store--preview-fills)
     (mapc #'beeper-store-refresh-chat (beeper-store--index old nil))
     (run-hook-with-args 'beeper-chat-updated-functions old nil)))
 
@@ -1125,6 +1162,136 @@ keys of different members do not compare, so time decides."
   "Return non-nil if MSG may be a chat's preview: not deleted or hidden."
   (not (or (beeper-msg-deleted-p msg) (beeper-msg-hidden-p msg))))
 
+(defun beeper-store--bare-p (msg)
+  "Return non-nil if MSG, a listed preview, has nothing to show.
+The chat list keeps only a message's text, not its type or attachments."
+  (and msg (null (beeper-msg-type msg))
+       (string-empty-p (or (beeper-msg-text msg) ""))
+       (not (beeper-msg-deleted-p msg))))
+
+(defun beeper-store--unlinked-p (msg)
+  "Return non-nil if MSG is a reaction without the message it is to."
+  (and msg (equal (beeper-msg-type msg) "REACTION") (beeper-msg-reply-to-id msg)
+       (not (beeper-msg-linked msg))))
+
+(defun beeper-store--fill-preview (chat-id listed)
+  "Fetch what the preview of CHAT-ID lacks to be shown.
+LISTED is the preview the chat list gave, or nil.  One with no text,
+as a picture's or a reaction's, is fetched in full, even when the
+stored copy is, as it may have changed since; a reaction also fetches
+the message it is to, which has its emoji and words.  Each preview is
+fetched for once, and the answer is dropped if the preview is another
+message by then."
+  (let* ((preview (beeper-chat-preview (beeper-store-chat chat-id)))
+         (id (and preview (beeper-msg-id preview)))
+         (bare (beeper-store--bare-p listed)))
+    (when (and (or bare (beeper-store--unlinked-p preview))
+               (beeper-store--fetch-p)
+               (not (equal (gethash chat-id beeper-store--preview-fills) id)))
+      (puthash chat-id id beeper-store--preview-fills)
+      (let ((gen beeper-store--generation))
+        (cl-labels
+            ((current-p ()
+               (when-let* (((= gen beeper-store--generation))
+                           (chat (beeper-store-chat chat-id))
+                           (now (beeper-chat-preview chat)))
+                 (equal (beeper-msg-id now) id)))
+             (done (msg)
+               (when (current-p)
+                 (beeper-store--set-preview chat-id msg)))
+             (link (msg)
+               (cond
+                ((not (current-p)))
+                ((not (beeper-store--unlinked-p msg)) (done msg))
+                (t
+                 (beeper-api-get-message
+                  (or (beeper-msg-chat-id msg) chat-id)
+                  (beeper-msg-reply-to-id msg)
+                  :then (lambda (target)
+                          (when (current-p)
+                            (beeper-store--take-target chat-id msg target)))
+                  :else (lambda (_) (done msg)))))))
+          (if bare
+              (beeper-api-get-message chat-id id :then #'link :else #'ignore)
+            (link preview)))))))
+
+(defun beeper-store--reaction-holders (chat-id)
+  "Return the IDs of the chats whose preview is a reaction in CHAT-ID.
+That is CHAT-ID and its merged chat, when that one shows CHAT-ID's."
+  (cl-loop for holder in (list chat-id (gethash chat-id beeper-store--merged-of))
+           for chat = (and holder (beeper-store-chat holder))
+           for preview = (and chat (beeper-chat-preview chat))
+           when (and preview (equal (beeper-msg-type preview) "REACTION")
+                     (beeper-msg-reply-to-id preview)
+                     (not (beeper-msg-deleted-p preview))
+                     (or (equal holder chat-id)
+                         (equal (beeper-store--preview-holder chat) chat-id)))
+           collect holder))
+
+(defun beeper-store--take-target (holder reaction target)
+  "Make REACTION, with TARGET as it is now, the preview of HOLDER.
+A reaction no longer on TARGET was taken back: it gives way to the
+newest message shown, see `beeper-store--replace-preview'.  A change
+to TARGET the preview does not show, as a read receipt, stores
+nothing, as each one stored redraws the chat's row."
+  (let* ((chat (beeper-store-chat holder))
+         (theirs (beeper-store-reactions-by reaction target chat))
+         (old (beeper-msg-linked reaction))
+         (msg (copy-sequence reaction)))
+    (cond
+     ((null theirs)
+      (setf (beeper-msg-deleted-p msg) t)
+      (beeper-store--set-preview holder msg)
+      (beeper-store--replace-preview holder (beeper-msg-id reaction)))
+     ((and old
+           (equal (beeper-msg-text old) (beeper-msg-text target))
+           (eq (beeper-msg-deleted-p old) (beeper-msg-deleted-p target))
+           (equal (mapcar #'beeper-attachment-id (beeper-msg-attachments old))
+                  (mapcar #'beeper-attachment-id (beeper-msg-attachments target)))
+           (equal (mapcar #'beeper-reaction-key
+                          (beeper-store-reactions-by reaction old chat))
+                  (mapcar #'beeper-reaction-key theirs))))
+     (t
+      (setf (beeper-msg-linked msg) target)
+      (beeper-store--set-preview holder msg)))))
+
+(defun beeper-store--check-reactions (chat-id &optional target deleted)
+  "Bring the reaction previews of CHAT-ID up to date with their message.
+TARGET is a message of CHAT-ID as an event gives it.  Without it, the
+IDs DELETED were deleted: the message deleted outright is marked so,
+and any other deletion fetches it, as a reaction taken back arrives as
+one of its message's event ID."
+  (dolist (holder (beeper-store--reaction-holders chat-id))
+    (let* ((preview (beeper-chat-preview (beeper-store-chat holder)))
+           (id (beeper-msg-id preview))
+           (target-id (beeper-msg-reply-to-id preview))
+           (gen beeper-store--generation))
+      (cond (target
+             (when (equal (beeper-msg-id target) target-id)
+               (beeper-store--take-target holder preview target)))
+            ((member target-id deleted)
+             (when-let* ((linked (beeper-msg-linked preview)))
+               (let ((msg (copy-sequence preview))
+                     (gone (copy-sequence linked)))
+                 (setf (beeper-msg-deleted-p gone) t
+                       (beeper-msg-linked msg) gone)
+                 (beeper-store--set-preview holder msg))))
+            ((beeper-store--fetch-p)
+             (beeper-api-get-message
+              chat-id target-id
+              :then (lambda (target)
+                      (when (and (= gen beeper-store--generation)
+                                 (member holder (beeper-store--reaction-holders
+                                                 chat-id))
+                                 (equal (beeper-msg-id
+                                         (beeper-chat-preview
+                                          (beeper-store-chat holder)))
+                                        id))
+                        (beeper-store--take-target
+                         holder (beeper-chat-preview (beeper-store-chat holder))
+                         target)))
+              :else #'ignore))))))
+
 (defun beeper-store--update-preview (chat-id id &optional msg)
   "Take a change to message ID of CHAT-ID into the previews showing it.
 MSG is the message as it is now; nil when it was deleted outright, as
@@ -1264,6 +1431,7 @@ may refetch its own, see `beeper-store--check-activity-soon'."
   (let (fresh)
     (beeper-store--refresh-merged-soon chat-id)
     (dolist (msg msgs)
+      (beeper-store--check-reactions chat-id msg)
       (if (not (beeper-store--note-sort chat-id msg))
           (beeper-store--update-preview chat-id (beeper-msg-id msg) msg)
         (beeper-store--check-activity-soon chat-id msg)
@@ -1347,6 +1515,7 @@ may refetch its own, see `beeper-store--check-activity-soon'."
         ("message.deleted"
          (dolist (id (plist-get event :ids))
            (beeper-store--update-preview chat-id id))
+         (beeper-store--check-reactions chat-id nil (plist-get event :ids))
          (beeper-store--run-message-hook chat-id 'delete
                                          (plist-get event :ids)))
         ("chat.typing"
@@ -1358,6 +1527,7 @@ may refetch its own, see `beeper-store--check-activity-soon'."
 (defun beeper-store--resync ()
   "Refetch what may have been missed: accounts, chats, open chats' tails."
   (let ((gen beeper-store--generation))
+    (clrhash beeper-store--preview-fills)
     (beeper-store-refresh-accounts)
     (beeper-store--load-chats
      gen (lambda ()
@@ -1694,6 +1864,7 @@ the connection replaced, which may have been to another server."
   (clrhash beeper-store--typing)
   (clrhash beeper-store--chat-fetches)
   (clrhash beeper-store--preview-fetches)
+  (clrhash beeper-store--preview-fills)
   (clrhash beeper-store--newest-sort)
   (clrhash beeper-store--expected)
   ;; The store forgets them, and with them the last hold on these files.

@@ -707,11 +707,79 @@ https://www.instagram.com/reel/C0ffee1/"
     (should (equal (beeper-msg-summary
                     (funcall msg '(attachments ((type . "img")))))
                    "[Photo]"))
+    (should (equal (beeper-msg-summary
+                    (funcall msg '(poll (question . "Lunch\n at one?"))))
+                   "[Poll] Lunch at one?"))
     ;; The server keeps a deleted message's text.
     (should (equal (beeper-msg-summary
                     (funcall msg '(text . "Gone") '(isDeleted . t)))
                    "Message deleted"))
     (should-not (beeper-msg-summary (funcall msg)))))
+
+(ert-deftest beeper-msg-test-reaction-summary ()
+  "A reaction is worded as Beeper Desktop words it in the chat list."
+  (cl-flet ((reaction (key &rest linked)
+              (let ((msg (beeper-api-msg '((id . "r") (chatID . "c") (type . "REACTION")
+                                           (senderID . "u1") (isHidden . t)
+                                           (linkedMessageID . "m")))))
+                (when linked
+                  (setf (beeper-msg-linked msg)
+                        (beeper-api-msg
+                         (append linked
+                                 `((id . "m") (chatID . "c")
+                                   (reactions ((participantID . "u1")
+                                               (reactionKey . ,key)
+                                               (emoji . t))))))))
+                msg)))
+    (should (equal (beeper-msg-reaction-summary
+                    (reaction "👍" '(text . "<p>Tak bez problemu</p>")) "You")
+                   "You liked \"Tak bez problemu\""))
+    (should (equal (beeper-msg-reaction-summary
+                    (reaction "😮" '(text . "hi")) nil)
+                   "reacted 😮 to \"hi\""))
+    (should (equal (beeper-msg-reaction-summary
+                    (reaction "❤️" '(isSender . t) '(attachments ((type . "img"))))
+                    "Ann")
+                   "Ann loved your photo"))
+    (should (equal (beeper-msg-reaction-summary
+                    (reaction "👍" '(attachments ((type . "audio")))) nil)
+                   "liked an audio file"))
+    (should (equal (beeper-msg-reaction-summary
+                    (reaction "👍" '(attachments ((type . "audio") (isVoiceNote . t))))
+                    nil)
+                   "liked a voice note"))
+    ;; The server keeps a deleted message's text.
+    (should (equal (beeper-msg-reaction-summary
+                    (reaction "👍" '(text . "gone") '(isDeleted . t)) "You")
+                   "You liked a message"))
+    ;; Before the message reacted to is fetched.
+    (should (equal (beeper-msg-reaction-summary (reaction "👍") "You")
+                   "You reacted to a message"))
+    ;; Two reactions of the sender: which is this one is not known.
+    (let ((msg (reaction "👍" '(text . "hi"))))
+      (push (beeper-api--reaction '((participantID . "u1") (reactionKey . "👎")
+                                    (emoji . t)))
+            (beeper-msg-reactions (beeper-msg-linked msg)))
+      (should (equal (beeper-msg-reaction-summary msg nil)
+                     "reacted to \"hi\"")))
+    ;; Without variation selector, or with a skin tone, the verb holds.
+    (should (equal (beeper-msg-reaction-summary (reaction "❤" '(text . "hi")) nil)
+                   "loved \"hi\""))
+    (should (equal (beeper-msg-reaction-summary (reaction "👍🏽" '(text . "hi")) nil)
+                   "liked \"hi\""))
+    ;; Your own reaction may be under another of your IDs.
+    (let ((msg (beeper-api-msg '((id . "r") (chatID . "c") (type . "REACTION")
+                                 (senderID . "@me:beeper.com") (isSender . t)
+                                 (isHidden . t) (linkedMessageID . "m"))))
+          (chat (beeper-api-chat '((id . "c") (accountID . "a")
+                                   (participants (items ((id . "me-on-net")
+                                                         (isSelf . t))))))))
+      (setf (beeper-msg-linked msg)
+            (beeper-api-msg '((id . "m") (chatID . "c") (text . "hi")
+                              (reactions ((participantID . "me-on-net")
+                                          (reactionKey . "👍") (emoji . t))))))
+      (should (equal (beeper-msg-reaction-summary msg "You" chat)
+                     "You liked \"hi\"")))))
 
 (ert-deftest beeper-msg-test-voice-transcript ()
   (let ((msg (beeper-msg-test--msg "voice")))

@@ -510,19 +510,42 @@ not the other person's."
                                   id
                                   "?"))))))
 
+(defun beeper-root-preview-parts (chat)
+  "Return the parts of CHAT's line that tell its last message, or nil.
+That is a plist: `:sender', the name put before it, \"You\" for your
+own, or nil; `:label', a description of it, as \"Photo\", or nil;
+`:text', its text on one line, or nil; and `:sentence', non-nil when
+the sender begins TEXT as a sentence, as a reaction's \"You liked
+...\".  See `beeper-msg-summary-parts'."
+  (when-let* ((msg (beeper-chat-preview chat)))
+    (cl-flet ((sender ()
+                (if (beeper-msg-sender-p msg) "You"
+                  (beeper-root--preview-sender chat msg))))
+      (if (equal (beeper-msg-type msg) "REACTION")
+          ;; One taken back shows nothing until the message before it
+          ;; is fetched.
+          (unless (beeper-msg-deleted-p msg)
+            (list :sender (sender)
+                  :text (beeper-msg-reaction-summary msg nil chat)
+                  :sentence t))
+        (when-let* ((parts (beeper-msg-summary-parts msg)))
+          (list :sender (sender) :label (car parts) :text (cdr parts)))))))
+
 (defun beeper-root--preview (chat typing)
   "Return the preview field of CHAT; TYPING non-nil if someone types."
   (if typing
       (propertize "typing…" 'face 'beeper-root-preview)
-    (let* ((msg (beeper-chat-preview chat))
-           (body (and msg (beeper-msg-summary msg)))
-           (sender (and body (not (beeper-msg-sender-p msg))
-                        (beeper-root--preview-sender chat msg))))
-      (when body
-        (if (or sender (beeper-msg-sender-p msg))
-            (beeper-root--put (if sender
-                                  (concat sender ": " body)
-                                (concat "You: " body))
+    (when-let* ((parts (beeper-root-preview-parts chat)))
+      (let* ((label (plist-get parts :label))
+             (text (plist-get parts :text))
+             (sender (plist-get parts :sender))
+             (body (if label
+                       (concat "[" label "]" (and text (concat " " text)))
+                     text)))
+        (if sender
+            (beeper-root--put (concat sender
+                                      (if (plist-get parts :sentence) " " ": ")
+                                      body)
                               'face 'beeper-root-preview)
           ;; BODY may be the message's own text.
           (propertize body 'face 'beeper-root-preview))))))
